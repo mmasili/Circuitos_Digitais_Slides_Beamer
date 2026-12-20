@@ -1,0 +1,963 @@
+\documentclass[t,fleqn,12pt,aspectratio=169]{beamer}  %  1610, 169, 149, 54, 43 and 32
+% Preambulo original do template (carregado somente se o arquivo existir)
+\IfFileExists{/Users/Masili/UNICEP/Aulas/Preamble_slides.tex}{%
+  \input{/Users/Masili/UNICEP/Aulas/Preamble_slides.tex}%
+}{}%
+
+\newcommand{\figplaceholder}[2]{%
+  \begin{tcolorbox}[colback=gray!10,colframe=gray!50,halign=center,valign=center,height=#1]
+    \footnotesize\texttt{[#2]}
+  \end{tcolorbox}%
+}
+
+\title{Circuitos Digitais}
+\author{Prof.~Dr.~Mauro Masili}
+\date{}
+
+% ============================================================================
+% ADICOES DA CONVERSAO PPTX -> BEAMER
+% O preambulo original e mantido acima. Como o arquivo Preamble_slides.tex nao
+% esta disponivel neste ambiente, o bloco conditional abaixo fornece um
+% preambulo minimo de fallback para compilacao. As definicoes globais
+% reproduzem os elementos do Slide Master do PPTX (rodape com autor, data e
+% numero do slide; corpo justificado; topicos com traco e bullet).
+% ============================================================================
+\IfFileExists{/Users/Masili/UNICEP/Aulas/Preamble_slides.tex}{}{%
+  \usepackage[T1]{fontenc}%
+  \usepackage[scaled=0.92]{helvet}%
+  \renewcommand{\familydefault}{\sfdefault}%
+  \usepackage{booktabs}%
+  \usepackage{ragged2e}%
+  \usepackage{tcolorbox}%
+}
+% Cores extraidas do PPTX
+\definecolor{PPBlue}{HTML}{0033CC}
+\definecolor{PPOrange}{HTML}{FF3300}
+\definecolor{PPPaleYellow}{HTML}{FFFF99}
+\definecolor{PPDarkRed}{HTML}{CC0000}
+\definecolor{PPBlueTwo}{HTML}{0070C0}
+\definecolor{PPRed}{HTML}{FF0000}
+\definecolor{PPGreen}{HTML}{00FF00}
+% Tamanhos de fonte escalonados (PPTX 13.333x7.5in -> Beamer 16x9cm, fator 0.4724)
+\newcommand{\szTitleA}{\fontsize{20}{22}\selectfont}     % titulos 44pt
+\newcommand{\szTitleB}{\fontsize{19}{21}\selectfont}     % titulos 40pt
+\newcommand{\szTitleC}{\fontsize{17}{19}\selectfont}     % titulos 36pt
+\newcommand{\szBlankTitle}{\fontsize{13}{15}\selectfont\bfseries} % titulos 28pt bold
+\newcommand{\szBodyA}{\fontsize{13}{15}\selectfont}      % corpo 28pt
+\newcommand{\szBodyB}{\fontsize{11.5}{13.5}\selectfont}  % corpo 24pt
+\newcommand{\szBodyC}{\fontsize{9.5}{11}\selectfont}     % corpo 20pt
+\newcommand{\szBodyD}{\fontsize{7.5}{9}\selectfont}      % corpo 16pt
+% Data no formato DD/MM/AAAA (campo de data do PPTX)
+\newcommand{\brtoday}{\number\day/\number\month/\number\year}
+% Configuracoes globais (Slide Master)
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{frametitle}{fg=black,bg=white}
+\setbeamercolor{footer}{fg=black,bg=white}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{13}{15}\selectfont}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{11.5}{13.5}\selectfont}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\fontsize{9.5}{11}\selectfont}
+\setbeamertemplate{itemize item}{\textendash\,\;}
+\setbeamertemplate{itemize subitem}{\textbullet\,\;}
+\setbeamertemplate{itemize subsubitem}{\textbullet\,\;}
+\setbeamertemplate{navigation symbols}{}% removidos (fora da area do slide)
+% Rodape: data (esquerda), autor (centro), numero do slide (direita)
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.25\paperwidth,ht=2.6ex,dp=1.6ex,leftskip=0.32cm]{footer}%
+      \tiny\brtoday%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.5\paperwidth,ht=2.6ex,dp=1.6ex,center]{footer}%
+      \tiny Prof.~Mauro Masili%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.25\paperwidth,ht=2.6ex,dp=1.6ex,rightskip=0.32cm]{footer}%
+      \tiny\insertframenumber%
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+% Caixa de informacao azul (preenchimento 0033CC) usada nos slides "Blank"
+\newcommand{\ppinfobox}[1]{%
+  \colorbox{PPBlue}{\parbox{\dimexpr0.673\paperwidth-2\fboxsep\relax}{\szBodyC\justifying#1}}%
+}
+% Coluna de texto dos slides "Blank" (caixa de texto em x=2.257in, larg. 8.977in)
+\newcommand{\ppcolumn}[1]{%
+  \noindent\begin{minipage}{\textwidth}%
+    \hspace*{0.10\paperwidth}%
+    \begin{minipage}{0.673\paperwidth}#1\end{minipage}%
+  \end{minipage}\par}
+
+% Imagem centralizada na largura atual (funciona tambem dentro de columns)
+\newcommand{\ppimg}[2]{%
+  \noindent\hbox to \linewidth{\hss\includegraphics[width=#1]{#2}\hss}\par}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1 (Title Slide)
+% ==============================================================================
+\begin{frame}[plain]
+  \vspace*{0.30\paperheight}
+  \begin{center}
+    {\szTitleA CIRCUITOS DIGITAIS\par}
+    \vspace{0.18\paperheight}
+    {\fontsize{10.5}{12.5}\selectfont\textcolor{PPDarkRed}{Mauro Masili}\par}
+  \end{center}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2
+% ==============================================================================
+\begin{frame}{\szTitleA Sistemas de Numera\c{c}\~ao}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item H\'a muitos sistemas de numera\c{c}\~ao em uso na tecnologia digital.
+    \item Os mais comuns s\~ao os sistemas:
+    \begin{itemize}
+      \item Decimal, bin\'ario, octal e hexadecimal.
+    \end{itemize}
+    \item O sistema decimal \'e obviamente o mais familiar.
+    \begin{itemize}
+      \item Examinar algumas de suas caracter\'isticas nos ajudar\'a a entender melhor os outros sistemas.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3
+% ==============================================================================
+\begin{frame}{\szTitleA N\'umeros Decimais}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item O sistema de numera\c{c}\~ao decimal utiliza d\'igitos de 0 a 9, sendo que a posi\c{c}\~ao de cada d\'igito dentro do n\'umero nos diz a magnitude que ele representa. Por exemplo o n\'umero 23:
+  \end{itemize}
+  \vfill
+  
+  \ppimg{0.55\paperwidth}{Figuras/slide03_fig01.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4
+% ==============================================================================
+\begin{frame}{\szTitleA N\'umeros Decimais}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.9525\paperwidth}{Figuras/slide04_composite.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5
+% ==============================================================================
+\begin{frame}{\szTitleA N\'umeros Decimais}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.9526\paperwidth}{Figuras/slide05_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6
+% ==============================================================================
+\begin{frame}{\szTitleA Contagem Decimal}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.863\paperwidth}{Figuras/slide06_composite.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7
+% ==============================================================================
+\begin{frame}{\szTitleA N\'umeros Bin\'arios}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item Infelizmente, o sistema de numera\c{c}\~ao decimal n\~ao \'e conveniente para ser implementado em sistemas digitais.
+    \begin{itemize}
+      \item \'E muito dif\'icil projetar um equipamento eletr\'onico para que ele opere com dez n\'iveis diferentes de tens\~ao (cada um representando um d\'igito decimal, 0 a 9).
+    \end{itemize}
+    \item Por outro lado, \'e muito f\'acil projetar um circuito eletr\'onico simples e preciso que opere com apenas dois n\'iveis de tens\~ao.
+    \item O termo d\'igito bin\'ario (\textit{binary digit}) \'e o que se chama \textbf{\textit{bit}}.
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8
+% ==============================================================================
+\begin{frame}{\szTitleA N\'umeros Bin\'arios}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.9525\paperwidth}{Figuras/slide08_composite.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9
+% ==============================================================================
+\begin{frame}{\szTitleA N\'umeros Bin\'arios}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item Tabela de pesos bin\'arios
+  \end{itemize}
+  \vfill
+  
+  \ppimg{0.91\paperwidth}{Figuras/slide09_fig01.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10
+% ==============================================================================
+\begin{frame}{\szTitleA Contagem Bin\'aria}
+  \vspace{0.01\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13}\selectfont}%
+   \justifying
+   \begin{itemize}
+    \item Para aprender a contar no sistema bin\'ario, primeiro analise como contamos no sistema decimal.
+    \item Come\c{c}amos pelo zero e contamos de forma crescente at\'e nove antes de acabar os d\'igitos. Ent\~ao come\c{c}amos com o d\'igito de outra posi\c{c}\~ao (\`a esquerda) e continuamos a contagem de 10 at\'e 99.
+    \item Neste momento, esgotamos todas as combina\c{c}\~oes de dois d\'igitos, sendo necess\'ario um terceiro d\'igito para contar de 100 a 999.
+    \item Uma situa\c{c}\~ao semelhante ocorre quando contamos em bin\'ario, exceto que temos apenas dois d\'igitos, denominados bits. Come\c{c}ando a contagem: 0, 1. Nesse momento, usamos os dois d\'igitos, assim inclu\'imos uma nova posi\c{c}\~ao de d\'igito e continuamos: 10, 11. Esgotamos todas as combina\c{c}\~oes de dois d\'igitos, de forma que \'e necess\'ario uma terceira posi\c{c}\~ao.
+    \item Com posi\c{c}\~oes para tr\^es d\'igitos podemos continuar a contagem: 100, 101, 110 e 111. Agora precisamos de uma quarta posi\c{c}\~ao de d\'igito para continuar, e assim por diante.
+   \end{itemize}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11
+% ==============================================================================
+\begin{frame}{\szTitleA Contagem Bin\'aria}
+  \vspace{0.03\paperheight}
+  \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+      
+      \ppimg{0.42\paperwidth}{Figuras/slide11_fig01.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      
+      \ppimg{0.31\paperwidth}{Figuras/slide11_fig02.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12
+% ==============================================================================
+\begin{frame}{\szTitleA Contagem Bin\'aria}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item Ilustra\c{c}\~ao de uma simples aplica\c{c}\~ao de contagem bin\'aria.
+  \end{itemize}
+  \vfill
+  
+  \ppimg{0.697\paperwidth}{Figuras/slide12_fig01.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13
+% ==============================================================================
+\begin{frame}{\szTitleA Convers\~ao de Bin\'ario para Decimal}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item O valor decimal de um n\'umero bin\'ario pode ser determinado somando-se os pesos de todos os bits que s\~ao 1 e descartando aqueles que s\~ao 0.
+  \end{itemize}
+  \vfill
+  
+  \ppimg{0.881\paperwidth}{Figuras/slide13_fig01.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14
+% ==============================================================================
+\begin{frame}{\szTitleA Convers\~ao de Bin\'ario para Decimal}
+  \vspace{0.02\paperheight}
+  {\szBodyB Convers\~ao de n\'umero fracion\'ario.\par}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.9526\paperwidth}{Figuras/slide14_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15
+% ==============================================================================
+\begin{frame}{\szTitleA Convers\~ao de Decimal para Bin\'ario}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item Duas abordagens para converter um n\'umero decimal inteiro no seu equivalente bin\'ario:
+    \begin{itemize}
+      \item M\'etodo da Soma dos Pesos: Expressar o n\'umero decimal como uma soma de pot\^encias de 2, e os 1s e 0s s\~ao colocados nas posi\c{c}\~oes correspondentes.
+      \item M\'etodo das Divis\~oes Sucessivas por 2.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 16
+% ==============================================================================
+\begin{frame}{\szTitleA Convers\~ao de Decimal para Bin\'ario}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.9525\paperwidth}{Figuras/slide16_composite.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 17
+% ==============================================================================
+\begin{frame}{\szTitleA Convers\~ao de Decimal para Bin\'ario}
+  \vspace{0.05\paperheight}
+  
+  \ppimg{0.872\paperwidth}{Figuras/slide17_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 18
+% ==============================================================================
+\begin{frame}{\szTitleA Convers\~ao de Decimal para Bin\'ario}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item M\'etodo da Divis\~ao Sucessiva por 2.
+    \begin{itemize}
+      \item Um m\'etodo sistem\'atico de convers\~ao de n\'umeros decimais inteiros para o formato bin\'ario \'e o processo de divis\~oes sucessivas por 2.
+      \item Por ex., para converter o n\'umero decimal 12 para bin\'ario, comece dividindo 12 por 2.
+      \item Em seguida divida cada quociente resultante por 2 at\'e que a parte inteira do quociente seja 0.
+      \item Os restos gerados em cada divis\~ao formam o n\'umero bin\'ario.
+      \item O primeiro resto gerado \'e o LSB (bit menos significativo) no n\'umero bin\'ario e o \'ultimo resto gerado \'e o MSB (bit mais significativo).
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 19
+% ==============================================================================
+\begin{frame}{\szTitleA Convers\~ao de Decimal para Bin\'ario}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item M\'etodo da Divis\~ao Sucessiva por 2.
+  \end{itemize}
+  \vfill
+  
+  \ppimg{0.484\paperwidth}{Figuras/slide19_fig01.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 20
+% ==============================================================================
+\begin{frame}{\szTitleA Convers\~ao de Decimal para Bin\'ario}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.40\paperwidth}{Figuras/slide20_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 21
+% ==============================================================================
+\begin{frame}{\szTitleB\centering ARITM\'ETICA BIN\'ARIA}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item A aritm\'etica bin\'aria \'e essencial em todos os computadores digitais e em muitos outros tipos de sistemas digitais.
+     \item Para entender os sistemas digitais, temos que saber os fundamentos das opera\c{c}\~oes de soma e subtra\c{c}\~ao em bin\'ario.
+     \item \textbf{Adi\c{c}\~ao Bin\'aria:}
+     \begin{itemize}
+       \item As quatro regras b\'asicas para a adi\c{c}\~ao de d\'igitos bin\'arios (bits) s\~ao:
+     \end{itemize}
+   \end{itemize}}
+  \vfill
+  \noindent\hspace*{0.28\paperwidth}%
+  \includegraphics[width=0.313\paperwidth]{Figuras/slide21_fig01.png}%
+  \hfill%
+  \includegraphics[width=0.158\paperwidth]{Figuras/slide21_fig02.png}%
+  \hspace*{0.05\paperwidth}\par
+  \vfill
+  \noindent\hspace*{0.06\paperwidth}{\szBodyC \textit{Carry} = transporte (vai um)}\par
+\end{frame}
+
+% ==============================================================================
+% SLIDE 22
+% ==============================================================================
+\begin{frame}{\szTitleB\centering ARITM\'ETICA BIN\'ARIA}
+  \vspace{0.05\paperheight}
+  
+  \ppimg{0.926\paperwidth}{Figuras/slide22_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 23
+% ==============================================================================
+\begin{frame}{\szTitleB\centering ARITM\'ETICA BIN\'ARIA}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{Subtra\c{c}\~ao Bin\'aria:}
+     \begin{itemize}
+       \item As quatro regras b\'asicas para a subtra\c{c}\~ao de bits s\~ao:
+     \end{itemize}
+   \end{itemize}}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.342\paperwidth}{Figuras/slide23_fig01.png}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item[]%
+     \begin{itemize}
+       \item Quando subtra\'imos n\'umeros, \'as vezes temos que fazer um empr\'estimo (\textit{borrow}) da pr\'oxima coluna \`a esquerda.
+       \item \textbf{Em bin\'ario um \textit{borrow} \'e necess\'ario apenas quando tentamos subtrair 1 de 0.}
+       \item Nesse caso, quando um 1 \'e obtido como empr\'estimo da pr\'oxima coluna \`a esquerda, um 10 \'e criado na coluna que est\'a ocorrendo a subtra\c{c}\~ao e a \'ultima das quatro regras b\'asicas apresentadas acima tem que ser aplicada.
+     \end{itemize}
+   \end{itemize}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 24
+% ==============================================================================
+\begin{frame}{\szTitleB\centering ARITM\'ETICA BIN\'ARIA}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.84\paperwidth}{Figuras/slide24_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 25
+% ==============================================================================
+\begin{frame}{\szTitleC\centering COMPLEMENTOS DE 1 E DE 2 DE N\'UMEROS BIN\'ARIOS}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item O complemento de 1 e o complemento de 2 de um n\'umero bin\'ario s\~ao importantes porque eles permitem a representa\c{c}\~ao de n\'umeros negativos.
+     \item O m\'etodo da aritm\'etica do complemento de 2 \'e geralmente usado em computadores na opera\c{c}\~ao com n\'umeros negativos.
+     \item \textbf{Determina\c{c}\~ao do Complemento de 1}
+     \begin{itemize}
+       \item O complemento de 1 de um n\'umero bin\'ario \'e determinado trocando-se todos os 1s por 0s e todos os 0s por 1s, conforme ilustrado a seguir:
+     \end{itemize}
+   \end{itemize}}
+  \vfill
+  \noindent\begin{minipage}[t]{0.44\paperwidth}
+    
+    \ppimg{0.409\paperwidth}{Figuras/slide25_fig01.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\paperwidth}
+    \fcolorbox{PPBlueTwo}{white}{\parbox{\dimexpr0.391\paperwidth-2\fboxsep-2\fboxrule\relax}{\szBodyD\justifying A forma mais simples de obter o complemento de 1 de um n\'umero bin\'ario com um circuito digital \'e usar inversores em paralelo (circuitos NOT), conforme abaixo.}}%
+    \vspace{0.04\paperheight}
+    
+    \ppimg{0.268\paperwidth}{Figuras/slide25_fig02.png}
+  \end{minipage}\par
+\end{frame}
+
+% ==============================================================================
+% SLIDE 26
+% ==============================================================================
+\begin{frame}{\szTitleC\centering COMPLEMENTOS DE 1 E DE 2 DE N\'UMEROS BIN\'ARIOS}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{Determina\c{c}\~ao do Complemento de 2}
+     \begin{itemize}
+       \item O complemento de 2 de um n\'umero bin\'ario \'e determinado somando 1 ao LSB do complemento de 1.
+     \end{itemize}
+   \end{itemize}}
+  \vfill
+  \noindent\hspace*{0.18\paperwidth}\includegraphics[width=0.433\paperwidth]{Figuras/slide26_fig01.png}\par
+  \vspace{0.04\paperheight}
+  \noindent\hfill\includegraphics[width=0.302\paperwidth]{Figuras/slide26_fig02.png}\hspace*{0.05\paperwidth}\par
+\end{frame}
+
+% ==============================================================================
+% SLIDE 27
+% ==============================================================================
+\begin{frame}{\szTitleC\centering COMPLEMENTOS DE 1 E DE 2 DE N\'UMEROS BIN\'ARIOS}
+  \vspace{0.05\paperheight}
+  
+  \ppimg{0.927\paperwidth}{Figuras/slide27_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 28
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS SINALIZADOS}
+  \vspace{0.03\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item Os sistemas digitais, como os computadores, t\^em que ser capazes de operar com n\'umeros positivos e negativos.
+     \item Um n\'umero bin\'ario sinalizado \'e constituido de duas informa\c{c}\~oes: sinal e magnitude.
+     \item O sinal indica se um n\'umero \'e positivo ou negativo e a magnitude \'e o valor do n\'umero.
+     \item Existem tr\^es formas por meio das quais os n\'umeros inteiros podem ser representados em bin\'ario: sinal-magnitude, complemento de 1 e complemento de 2.
+     \item Dentre esses, a forma do complemento de 2 \'e a mais importante e a forma sinal-magnitude \'e a menos usada.
+   \end{itemize}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 29
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS SINALIZADOS}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item \textbf{O Bit de Sinal}
+    \begin{itemize}
+      \item O bit mais \'a esquerda em um n\'umero bin\'ario sinalizado \'e o bit de sinal, o qual nos diz se o n\'umero \'e positivo ou negativo.
+      \item Um bit de sinal 0 indica um n\'umero positivo e um bit de sinal 1 indica um n\'umero negativo.
+      \item Por exemplo, o n\'umero decimal +25 \'e expresso como um n\'umero bin\'ario sinalizado de 8 bits usando a forma sinal-magnitude como a seguir:
+    \end{itemize}
+  \end{itemize}
+  \vfill
+  
+  \ppimg{0.345\paperwidth}{Figuras/slide29_fig01.png}
+  \vspace{0.03\paperheight}
+  \includegraphics[width=0.335\paperwidth]{Figuras/slide29_fig02.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 30
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS SINALIZADOS}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item \textbf{Forma do Complemento de 2:}
+    \begin{itemize}
+      \item Os n\'umeros positivos na forma do complemento de 2 s\~ao expressos da mesma forma que as representa\c{c}\~oes sinal-magnitude.
+      \item Os n\'umeros negativos s\~ao expressos em complemento de 2 dos n\'umeros positivos correspondentes.
+      \item Exemplificando novamente, usando 8 bits, vamos tomar o n\'umero decimal $-25$ e express\'a-lo como complemento de 2 de +25 (00011001), ou seja, 11100111
+    \end{itemize}
+    \item \textbf{Na forma do complemento de 2, um n\'umero negativo \'e o complemento de 2 do correspondente n\'umero positivo.}
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 31
+% ==============================================================================
+\begin{frame}{\szTitleA Sistema de Numera\c{c}\~ao Octal}
+  \vspace{0.03\paperheight}
+  \justifying
+  \begin{itemize}
+    \item O sistema octal tem base 8, que significa que ele tem 8 d\'igitos poss\'iveis: 0, 1, 2, 3, 4, 5, 6 e 7. As posi\c{c}\~oes dos d\'igitos em um n\'umero octal t\^em os seguintes pesos:
+  \end{itemize}
+  \vfill
+  \leavevmode\centering
+  \begin{tabular}{cccccccccc}
+    $8^{4}$ & $8^{3}$ & $8^{2}$ & $8^{1}$ & $8^{0}$ & $8^{-1}$ & $8^{-2}$ & $8^{-3}$ & $8^{-4}$ & $8^{-5}$ \\
+  \end{tabular}
+  \par\vspace{0.02\paperheight}
+  \noindent\hspace*{0.40\paperwidth}{\fontsize{17}{19}\selectfont\bfseries\textcolor{PPOrange}{,}}\par
+  \noindent\hspace*{0.40\paperwidth}{\szBodyD\bfseries v\'irgula octal}\par
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 32
+% ==============================================================================
+\begin{frame}{\szTitleA Sistema de Numera\c{c}\~ao Hexadecimal}
+  \vspace{0.03\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    O sistema \textbf{\textcolor{PPBlue}{hexadecimal}} tem base 16, que significa que ele tem os seguintes d\'igitos poss\'iveis: \textcolor{PPBlue}{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E} \textcolor{PPBlue}{e} \textcolor{PPBlue}{F}. As posi\c{c}\~oes dos d\'igitos em um n\'umero hexa t\^em os seguintes pesos:}
+  \vfill
+  \leavevmode\centering
+  \begin{tabular}{cccccccccc}
+    $16^{4}$ & $16^{3}$ & $16^{2}$ & $16^{1}$ & $16^{0}$ & $16^{-1}$ & $16^{-2}$ & $16^{-3}$ & $16^{-4}$ & $16^{-5}$ \\
+  \end{tabular}
+  \par\vspace{0.02\paperheight}
+  \noindent\hspace*{0.40\paperwidth}{\fontsize{17}{19}\selectfont\bfseries\textcolor{PPOrange}{,}}\par
+  \noindent\hspace*{0.40\paperwidth}{\szBodyD\bfseries v\'irgula hexadecimal}\par
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 33
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.03\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{O sistema de numera\c{c}\~ao hexadecimal tem dezesseis caracteres}; ele \'e usado principalmente como uma forma compacta de apresentar ou escrever n\'umeros bin\'arios, e \'e muito f\'acil realizar convers\~oes entre bin\'ario e hexadecimal.
+     \item N\'umeros bin\'arios longos s\~ao dif\'iceis de serem lidos e escritos porque \'e f\'acil omitir ou trocar um bit. Como os computadores entendem apenas 1s e 0s, \'e necess\'ario usar esses d\'igitos quando se programa em ``linguagem de m\'aquina''.
+     \item Imagine escrever uma instru\c{c}\~ao de dezesseis bits para um sistema microprocessado em 1s e 0s. \'E muito mais eficiente usar hexadecimal. O sistema hexadecimal \'e bastante usado em aplica\c{c}\~oes de computador e microprocessador.
+   \end{itemize}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 34
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.03\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item O sistema de numera\c{c}\~ao hexadecimal tem uma base de dezesseis; ou seja, ele \'e composto de \textbf{16 caracteres num\'ericos e alfab\'eticos}.
+     \item A maioria dos sistemas digitais processa dados bin\'arios em grupos que s\~ao \textbf{m\'ultiplos de quatro bits}, tornando o n\'umero hexadecimal muito conveniente porque \textbf{cada d\'igito hexadecimal representa um n\'umero bin\'ario de 4 bits}.
+   \end{itemize}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 35
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.02\paperheight}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      
+      \ppimg{0.374\paperwidth}{Figuras/slide35_fig01.png}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \vfill
+      
+      \ppimg{0.201\paperwidth}{Figuras/slide35_fig02.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 36
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{Contagem em Hexadecimal:}
+     \begin{itemize}
+       \item Como contar em hexadecimal uma vez atingida a contagem F?
+       \item Simplesmente inicie uma nova coluna e continue como mostrado a seguir:
+     \end{itemize}
+   \end{itemize}}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.828\paperwidth}{Figuras/slide36_fig01.png}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item[]%
+     \begin{itemize}
+       \item Com dois d\'igitos hexadecimais, podemos contar at\'e FF$_{16}$, que corresponde ao decimal 255.
+       \item Para contar al\'em desse valor, s\~ao necess\'arios tr\^es d\'igitos hexadecimais. Por exemplo, 100$_{16}$ equivale ao decimal 256, 101$_{16}$ equivale ao decimal 257 e assim por diante.
+       \item O maior n\'umero hexadecimal de tr\^es d\'igitos \'e FFF$_{16}$, que equivale ao decimal 4095.
+       \item O maior n\'umero hexadecimal de quatro d\'igitos \'e FFFF$_{16}$, que equivale ao decimal 65.535.
+     \end{itemize}
+   \end{itemize}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 37
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{Convers\~ao de Bin\'ario para Hexadecimal}
+     \begin{itemize}
+       \item A convers\~ao de um n\'umero bin\'ario para hexadecimal \'e um procedimento direto. Simplesmente separe o n\'umero bin\'ario em grupos de 4 bits come\c{c}ando do bit mais \'a direita e substituindo cada grupo de 4 bits pelo s\'imbolo hexadecimal equivalente.
+     \end{itemize}
+   \end{itemize}}
+  \vfill
+  
+  \ppimg{0.923\paperwidth}{Figuras/slide37_composite.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 38
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{Convers\~ao de Hexadecimal para Bin\'ario}
+     \begin{itemize}
+       \item Para converter um n\'umero de hexadecimal para bin\'ario, o processo \'e inverso, sendo que substitu\'imos cada s\'imbolo hexadecimal pelos quatro bits correspondentes.
+     \end{itemize}
+   \end{itemize}}
+  \vfill
+  
+  \ppimg{0.85\paperwidth}{Figuras/slide38_composite.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 39
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.02\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{Convers\~ao de Hexadecimal para Decimal}
+     \begin{itemize}
+       \item Uma forma de determinar o equivalente decimal de um n\'umero hexadecimal \'e primeiro converter o n\'umero hexadecimal em bin\'ario e em seguida converter de bin\'ario para decimal.
+     \end{itemize}
+   \end{itemize}}
+  \vfill
+  
+  \ppimg{0.75\paperwidth}{Figuras/slide39_composite.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 40
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.03\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{9.5}{11}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{Convers\~ao de Decimal para Hexadecimal}
+     \begin{itemize}
+       \item Divis\~oes sucessivas de um n\'umero decimal por 16 produzem o n\'umero hexadecimal equivalente, formado pelos restos das divis\~oes.
+       \item O primeiro resto produzido \'e o digito menos significativo (LSD -- \textit{less significant digit}).
+       \item Cada divis\~ao sucessiva por 16 resulta num resto que se torna em um d\'igito no n\'umero hexadecimal equivalente.
+       \item Esse procedimento \'e similar \'a divis\~ao sucessiva por 2 usada na convers\~ao de decimal para bin\'ario
+     \end{itemize}
+   \end{itemize}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 41
+% ==============================================================================
+\begin{frame}{\szTitleB\centering N\'UMEROS HEXADECIMAIS}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.927\paperwidth}{Figuras/slide41_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 42
+% ==============================================================================
+\begin{frame}{\szTitleA Rela\c{c}\~oes entre Representa\c{c}\~oes Num\'ericas}
+  \vspace{0.02\paperheight}
+  
+  \ppimg{0.523\paperwidth}{Figuras/slide42_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 43 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigo BCD\par}
+  \vspace{0.02\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    Quando n\'umeros, letras ou palavras s\~ao representados por um grupo especial de s\'imbolos, dizemos que eles est\~ao codificados, sendo o grupo de s\'imbolos denominado \textbf{\textit{\textcolor{PPBlue}{c\'odigo}}}.
+  }
+  \vspace{0.03\paperheight}
+  \ppcolumn{\ppinfobox{%
+    {\color{PPPaleYellow}\bfseries CODIFICA\c{C}\~AO EM BIN\'ARIO PURO:}%
+    {\color{white} Um n\'umeo decimal \'e representado pelo seu n\'umero bin\'ario equivalente.}%
+  }}
+  \vspace{0.03\paperheight}
+  \ppcolumn{\ppinfobox{%
+    {\color{PPPaleYellow}\bfseries DECIMAL CODIFICADO EM BIN\'ARIO:}%
+    {\color{white} Cada d\'igito de um n\'umero decimal \'e representado em bin\'ario. Esta codifica\c{c}\~ao \'e denominada de }%
+    {\color{PPGreen}\bfseries BCD}%
+    {\color{white} (}%
+    {\color{PPGreen}\bfseries\itshape B}{\color{white}\itshape inary-}%
+    {\color{PPGreen}\bfseries\itshape C}{\color{white}\itshape oded-}%
+    {\color{PPGreen}\bfseries\itshape D}{\color{white}\itshape ecimal}).%
+  }}
+  \vspace{0.03\paperheight}
+  \ppcolumn{\szBodyC\justifying Para ilustrar, considere o n\'umero 874 em decimal:}
+  \vspace{0.02\paperheight}
+  \ppcolumn{\szBodyC Codifica\c{c}\~ao em Bin\'ario Puro:\ \ \ 874$_{10}$ = 1101101010$_{2}$}
+  \vspace{0.02\paperheight}
+  \ppcolumn{\szBodyC Decimal Codificado em Bin\'ario: 874$_{10}$ = 100001110100   (BCD)}
+  \vspace{0.02\paperheight}
+  \noindent\hfill{\szBodyD 8\quad 7\quad 4}\hspace*{0.12\paperwidth}\par
+\end{frame}
+
+% ==============================================================================
+% SLIDE 44 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigo BCD\par}
+  \vspace{0.03\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    A principal vantagem do c\'odigo BCD \'e a relativa facilidade de convers\~ao para decimal e vice-versa. Apenas os grupos de 4 bits dos d\'igitos de 0 a 9 precisam ser memorizados.
+    {\color{PPBlue}Essa caracter\'istica de f\'acil convers\~ao \'e especialmente importante do ponto de vista do hardware porque nos sistemas digitais s\~ao os circuitos l\'ogicos que realizam as convers\~oes m\'utuas entre BCD e decimal.}
+  }
+\end{frame}
+
+% ==============================================================================
+% SLIDE 45
+% ==============================================================================
+\begin{frame}{\szTitleB\centering DECIMAL CODIFICADO EM BIN\'ARIO (BCD)}
+  \vspace{0.03\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item \textbf{Decimal codificado em bin\'ario} (BCD -- \textit{binary coded decimal}) \'e uma forma de expressar cada d\'igito decimal com um c\'odigo bin\'ario. Existem apenas dez grupos de c\'odigos no sistema BCD, de forma que \'e muito f\'acil converter decimal em BCD.
+   \end{itemize}}
+  \vfill
+  
+  \ppimg{0.669\paperwidth}{Figuras/slide45_fig01.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 46
+% ==============================================================================
+\begin{frame}{\szTitleB\centering DECIMAL CODIFICADO EM BIN\'ARIO (BCD)}
+  \vspace{0.03\paperheight}
+  
+  \ppimg{0.935\paperwidth}{Figuras/slide46_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 47
+% ==============================================================================
+\begin{frame}{\szTitleB\centering DECIMAL CODIFICADO EM BIN\'ARIO (BCD)}
+  \vspace{0.03\paperheight}
+  {\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.5}{13.5}\selectfont}%
+   \justifying
+   \begin{itemize}
+     \item Determinar um \textbf{decimal a partir de um n\'umero BCD } \'e igualmente f\'acil. Comece pelo bit mais \'a direita separando o c\'odigo em grupos de 4 bits. Em seguida, escreva o d\'igito representado por cada grupo de quatro bits.
+   \end{itemize}}
+  \vfill
+  
+  \ppimg{0.927\paperwidth}{Figuras/slide47_fig01.png}
+  \vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 48 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigo Gray\par}
+  \vspace{0.02\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    Os sistemas digitais operam em altas velocidades e reagem a varia\c{c}\~oes que ocorrem nas entradas digitais. A fim de reduzir a probabilidade de um circuito digital interpretar mal uma entrada que est\'a mudando, desenvolveu-se o \textbf{\textcolor{PPOrange}{C\'odigo Gray}}.
+  }
+  \vspace{0.03\paperheight}
+  \ppcolumn{\ppinfobox{%
+    {\color{PPPaleYellow}\bfseries O C\'odigo Gray tem a caracter\'istica distinta de que apenas um bit muda entre dois n\'umeros sucessivos.}%
+  }}
+  \vspace{0.03\paperheight}
+  \noindent\hspace*{0.24\paperwidth}\includegraphics[width=0.435\paperwidth]{Figuras/slide48_composite.png}\par
+\end{frame}
+
+% ==============================================================================
+% SLIDE 49 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigo Gray\par}
+  \vspace{0.02\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    Os sistemas digitais operam em altas velocidades e reagem a varia\c{c}\~oes que ocorrem nas entradas digitais. A fim de reduzir a probabilidade de um circuito digital interpretar mal uma entrada que est\'a mudando, desenvolveu-se o \textbf{\textcolor{PPOrange}{C\'odigo Gray}}.
+  }
+  \vspace{0.02\paperheight}
+  \ppcolumn{\ppinfobox{%
+    {\color{PPPaleYellow}\bfseries O C\'odigo Gray tem a caracter\'istica distinta de que apenas um bit muda entre dois n\'umeros sucessivos.}%
+  }}
+  \vspace{0.02\paperheight}
+  \ppcolumn{\ppinfobox{%
+    {\color{PPPaleYellow}\bfseries Para converter bin\'ario em Gray, comece com o bit mais significativo e use-o como o Gray MSB. Em seguida, compare o bin\'ario MSB com o pr\'oximo bit, se eles forem iguais ent\~ao o bit na codifica\c{c}\~ao Gray ser\'a 0, se forem diferentes ser\'a 1.}%
+    {\color{white}\bfseries  Repita a opera\c{c}\~ao at\'e o \'ultimo bit.}%
+  }}
+  \vspace{0.02\paperheight}
+  \ppcolumn{\ppinfobox{%
+    {\color{PPPaleYellow}\bfseries Para converter Gray em bin\'ario, comece com o bit mais significativo e use-o como o bin\'ario MSB. Nos passos seguintes, cada bit bin\'ario \'e obtido comparando o bit bin\'ario \'a esquerda com o bit correspondente em C\'odigo Gray. Bits similares produzem um 0 e bits diferentes produzem um 1.}%
+  }}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 50 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigo Gray\par}
+  \vspace{0.03\paperheight}
+  \noindent\hspace*{0.13\paperwidth}\includegraphics[width=0.638\paperwidth]{Figuras/slide50_composite.png}\par
+  \vfill
+  \noindent\hfill{\szBodyC\bfseries\textcolor{PPRed}{Aplica\c{c}\~oes para o C\'odigo Gray ?}}\hspace*{0.10\paperwidth}\par
+\end{frame}
+
+% ==============================================================================
+% SLIDE 51 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigo Gray\par}
+  \vspace{0.02\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    A aplica\c{c}\~ao mais comum do c\'odigo Gray \'e nos codificadores de rota\c{c}\~ao de eixo\textbf{. Esses dispositivos produzem um valor bin\'ario que representa a posi\c{c}\~ao de um eixo mec\^anico em rota\c{c}\~ao.}
+  }
+  \vspace{0.03\paperheight}
+  
+  \ppimg{0.604\paperwidth}{Figuras/slide51_fig01.jpg}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 52 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigos Alfanum\'ericos (C\'odigo ASCII)\par}
+  \vspace{0.03\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    Al\'em de dados num\'ericos, um computador precisa ser capaz de manipular informa\c{c}\~oes n\~ao num\'ericas. O c\'odigo alfanum\'erico mais utilizado \'e o \textbf{C\'odigo Padr\~ao Americano para Troca de Informa\c{c}\~oes }%
+    \textbf{\textcolor{PPBlue}{(}}\textcolor{PPBlue}{\itshape American Standard Code for Information Interchange}%
+    \textcolor{PPBlue}{\bfseries\itshape -- }\textcolor{PPBlue}{\bfseries ASCII)}.
+  }
+  \vspace{0.03\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    O c\'odigo ASCII \'e um c\'odigo de 7 bits, portanto ele tem 2$^7$ = 128 representa\c{c}\~oes codificadas. Isso \'e mais que o suficiente para representar todos os caracteres de um teclado padr\~ao, como tamb\'em fun\c{c}\~oes do tipo \textcolor{PPBlue}{\textless RETURN\textgreater} e \textcolor{PPBlue}{\textless LINEFEED\textgreater}.
+  }
+  \vspace{0.03\paperheight}
+  \ppcolumn{\szBodyC\justifying
+    O c\'odigo ASCII \'e usado para transfer\^encia de informa\c{c}\~ao alfanum\'erica entre um computador e dispositivos externos.
+  }
+\end{frame}
+
+% ==============================================================================
+% SLIDE 53 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigos Alfanum\'ericos (C\'odigo ASCII)\par}
+  \vspace{0.03\paperheight}
+  
+  \ppimg{0.742\paperwidth}{Figuras/slide53_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 54 (Blank)
+% ==============================================================================
+\begin{frame}
+  \vspace{0.01\paperheight}
+  {\szBlankTitle\centering C\'odigos Alfanum\'ericos (C\'odigo ASCII)\par}
+  \vspace{0.03\paperheight}
+  
+  \ppimg{0.742\paperwidth}{Figuras/slide54_fig01.png}
+\end{frame}
+
+\end{document}

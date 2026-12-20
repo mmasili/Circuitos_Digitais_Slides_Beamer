@@ -1,0 +1,78 @@
+LEIA-ME — Conversão de PowerPoint para LaTeX Beamer
+=====================================================
+
+Arquivo original : 2.Sistemas de Numeração e Códigos.pptx (54 slides, 16:9)
+Arquivo gerado   : Sistemas_de_Numeracao_e_Codigos.tex
+Figuras          : pasta Figuras/ (43 arquivos de imagem)
+Referência       : Sistemas_de_Numeracao_e_Codigos.pdf (compilado, 54 páginas)
+
+RESUMO
+------
+- 54 slides do PowerPoint convertidos em 54 ambientes frame do Beamer,
+  na mesma sequência, um frame por slide.
+- Todo o texto foi transcrito integralmente (títulos, listas, notas de rodapé),
+  preservando negrito, itálico, cores, subscritos e sobrescritos.
+- As 50 imagens do Presentation foram extraídas e utilizadas:
+  * 38 PNG e 1 JPEG usados diretamente;
+  * 11 imagens vetoriais EMF/WMF foram convertidas para PNG a partir dos
+    bitmaps embutidos nos próprios arquivos (sem perda de conteúdo);
+  * 4 imagens que eram preenchimentos de placeholders de texto (slides 4, 8,
+    11 e 16) também foram extraídas e usadas, pois são a versão visível e
+    completa do conteúdo desses slides.
+- Composições com objetos sobrepostos (slides 4, 6, 8, 16, 37, 38, 39, 48 e 50)
+  foram preservadas como imagens compostas únicas, montadas com as posições,
+  tamanhos e ordem de sobreposição exatas do original.
+- Elementos do Slide Master reproduzidos globalmente: rodapé com data
+  (DD/MM/AAAA), "Prof. Mauro Masili" ao centro e número do slide à direita;
+  corpo de texto justificado; tópicos com traço no nível 1 e bullet nos demais.
+- O arquivo .tex contém exclusivamente caracteres ASCII (acentos por comandos
+  LaTeX, ex.: Numera\c{c}\~ao).
+
+USO DO TEMPLATE
+---------------
+O preâmbulo do Template.tex foi preservado. Como o arquivo
+/Users/Masili/UNICEP/Aulas/Preamble_slides.tex não está disponível neste
+ambiente, a linha de \input foi protegida por \IfFileExists e um preâmbulo
+mínimo de fallback foi adicionado (fontenc, helvet, booktabs, ragged2e,
+tcolorbox + definições globais de cores, fontes e rodapé).Quando
+Preamble_slides.tex estiver disponível no seu computador, ele será carregado
+automaticamente no lugar do fallback.
+
+LIMITAÇÕES E APROXIMAÇÕES
+-------------------------
+1. Fontes: o PowerPoint usa Aptos Narrow (títulos/corpo) e Arial (slides
+   "Blank"). Foram substituídas por Helvetica (pacote helvet); pode haver
+   pequenas diferenças de métrica de fonte.
+2. Escalonamento: os tamanhos de fonte e imagem foram proporcionais ao slide
+   original (fator ~0.4724, de 13.333x7.5in para 16x9cm). Para evitar cortes,
+   alguns elementos precisaram de ajuste fino:
+   - Slide 10: corpo de texto em 11.5pt (em vez de 13pt) para caber sem corte;
+   - Slides 11, 20, 24, 38 e 39: imagens ligeiramente reduzidas para não
+     sobrepor o rodapé.
+3. Posicionamento: a composição usa fluxo do Beamer (itemize, columns,
+   minipage). Posições exatas ao ponto dentro dos slides foram aproximadas
+   nos seguintes casos:
+   - Anotação "vírgula octal/hexadecimal" (slides 31 e 32) abaixo das tabelas;
+   - Dígitos "8 7 4" no canto inferior do slide 43;
+   - Posição de figuras secundárias em slides 21, 25, 26, 29 e 35.
+4. Retângulos brancos tiny (slides 5, 17 e 41) são máscaras invisíveis
+   (branco sobre branco) e não foram reproduzidos por não terem efeito visual.
+5. Efeitos visuais não reproduzidos: sombras de texto nas caixas azuis dos
+   slides 43, 48 e 49; bordas de destaque do slide 48 (mascaramento branco
+   foi preservado na imagem composta).
+6. Erros de digitação do original foram PRESERVADOS propositalmente
+   (ex.: "númeo" no slide 43, "digito" no slide 40).
+7. A data do rodapé é gerada dinamicamente no formato DD/MM/AAAA.
+
+VERIFICAÇÕES REALIZADAS
+-----------------------
+- Compilação efetiva com Tectonic: PDF de 54 páginas gerado sem erros;
+- Número de frames = número de slides (54 = 54);
+- Arquivo .tex 100% ASCII;
+- Todas as 43 referências de imagem existem na pasta Figuras/;
+- Verificação de que nenhum conteúdo é cortado nas bordas das páginas e que
+  nenhum conteúdo sobrepõe o rodapé (análise programática das 54 páginas);
+- Verificação de presença de textos-chave de cada slide no PDF compilado.
+
+Para compilar: pdflatex Sistemas_de_Numeracao_e_Codigos.tex
+(mantenha a pasta Figuras/ no mesmo nível do .tex).
