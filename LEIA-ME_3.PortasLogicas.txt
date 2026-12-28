@@ -1,0 +1,74 @@
+LEIA-ME — Conversão de PowerPoint para LaTeX Beamer
+=====================================================
+
+Arquivo de origem : 3.Portas Lógicas.pptx (33 slides)
+Arquivo principal : 3.PortasLogicas.tex
+Modelo utilizado  : Template.tex — preâmbulo, tema, pacotes, cores, fontes,
+                    configurações e o comando \figplaceholder preservados;
+                    apenas o conteúdo entre \begin{document} e
+                    \end{document} foi substituído.
+Figuras           : pasta Figuras/ — 36 arquivos extraídos do PPTX, com a
+                    nomenclatura no padrão do template.
+
+RESUMO DA CONVERSÃO
+-------------------
+- 33 slides originais → 33 ambientes frame (32 \begin{frame} + 1
+  \frame{\titlepage}).
+- Todos os textos transcritos integralmente, sem resumos ou omissões,
+  incluindo títulos, subtítulos, listas, equações, tabelas e rótulos.
+- Equações incorporadas como OMML (Office Math) no PPTX foram convertidas
+  para notação LaTeX (slides 11, 12, 13, 16 e 24).
+- Cores, negrito e itálico do original foram preservados (cores redefinidas
+  no corpo do documento com os códigos hexadecimais extraídos do PPTX).
+- Composição visual reconstruída com columns, itemize, tabular e tcolorbox,
+  respeitando posições relativas, agrupamentos e proporções das figuras.
+- Codificação: o arquivo .tex contém exclusivamente caracteres ASCII;
+  acentos e caracteres especiais estão representados por comandos LaTeX.
+- Verificação realizada: comparação automatizada palavra a palavra entre o
+  texto extraído do PPTX e o texto do .tex — os 33 slides conferem (o slide 1
+  difere apenas pelo "Prof. Dr.", mantido do \author do template). Também
+  foram verificados: número de frames, codificação ASCII e existência de
+  todos os arquivos de figura referenciados.
+
+LIMITAÇÕES E OBSERVAÇÕES
+------------------------
+1. Duas figuras estão no formato EMF e NÃO puderam ser convertidas para
+   PNG/JPG com as ferramentas disponíveis neste ambiente:
+   - Slide 09: image4.emf (regras de precedência)
+   - Slide 13: image13.emf (expressão/símbolo XOR)
+   Nesses slides foi utilizado \figplaceholder. Os arquivos originais
+   continuam disponíveis dentro do PPTX.
+2. O preâmbulo do template faz \input{/Users/Masili/UNICEP/Aulas/Preamble_slides.tex},
+   arquivo externo que NÃO foi fornecido. Para compilar, é necessário que
+   esse arquivo esteja disponível no caminho indicado (ou ajustar o \input).
+   O rodapé do tema Beamer (data, autor e numeração do slide) também depende
+   desse preâmbulo/tema.
+3. Não foi possível renderizar o PPTX para PDF nem compilar o .tex neste
+   ambiente (ausência de LibreOffice e de LaTeX). Portanto, a comparação
+   visual lado a lado entre o PDF resultante e a apresentação original NÃO
+   foi realizada. A verificação foi feita por análise estrutural completa
+   do XML do PPTX (textos, equações OMML, cores, posições e imagens).
+4. Slide 26: no original, a figura menor (image33.png) sobrepõe-se à figura
+   principal (image34.png). Na reconstrução, as duas figuras foram dispostas
+   lado a lado para evitar sobreposição, conforme orientado pelo prompt.
+   A figura image33.png também aparece no slide 25 e é referenciada nos
+   dois slides com o mesmo arquivo.
+5. A tabela-verdade (image5.png) aparece nos slides 10 e 11 e é referenciada
+   nos dois com o mesmo arquivo.
+6. Símbolos de fontes Symbol/Wingdings do PPTX foram renderizados como:
+   - Slide 06: apóstrofe → $\prime$
+   - Slide 11: seta "Tabela → Expressão" → $\rightarrow$
+7. A tipografia (tamanhos de fonte) segue o tema Beamer do preâmbulo; os
+   tamanhos exatos do PPTX não foram replicados.
+8. Foram mantidas as grafias originais do PPTX, incluindo possíveis erros de
+   digitação (ex.: "boolena" no slide 10, "ava-liação" no slide 10,
+   "todos as combinações" no slide 12, "Ondas" no slide 25).
+9. O slide 1 usa \frame{\titlepage}, com \title{Circuitos Digitais} e
+   \author{Prof.~Dr.~Mauro Masili} preservados do template (o slide original
+   mostra apenas "Mauro Masili" como subtítulo).
+
+COMO COMPILAR
+-------------
+Com o Preamble_slides.tex disponível no caminho do \input e as figuras na
+pasta Figuras/, compile com:
+    pdflatex 3.PortasLogicas.tex

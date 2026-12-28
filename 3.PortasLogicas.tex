@@ -1,0 +1,537 @@
+\documentclass[t,fleqn,12pt,aspectratio=169]{beamer}  %  1610, 169, 149, 54, 43 and 32
+\input{/Users/Masili/UNICEP/Aulas/Preamble_slides.tex}
+
+\newcommand{\figplaceholder}[2]{%
+  \begin{tcolorbox}[colback=gray!10,colframe=gray!50,halign=center,valign=center,height=#1]
+    \footnotesize\texttt{[#2]}
+  \end{tcolorbox}%
+}
+
+\title{Circuitos Digitais}
+\author{Prof.~Dr.~Mauro Masili}
+\date{}
+\begin{document}
+
+% Cores_extraidas_do_PPTX_original
+\definecolor{corAzul}{HTML}{0000CC}
+\definecolor{corVermelho}{HTML}{C00000}
+\definecolor{corLaranjaVermelho}{HTML}{CC3300}
+\definecolor{corLaranja}{HTML}{E03500}
+\definecolor{corMagenta}{HTML}{CC00FF}
+\definecolor{corRoxo}{HTML}{CC00CC}
+\definecolor{corAzulForte}{HTML}{0000FF}
+\definecolor{corVermelhoForte}{HTML}{CC0000}
+\definecolor{caixaFundo}{HTML}{CBE5FF}
+\definecolor{caixaBorda}{HTML}{0000FF}
+
+% ==============================================================================
+% SLIDE 1
+% ==============================================================================
+\frame{\titlepage}
+
+% ==============================================================================
+% SLIDE 2
+% ==============================================================================
+\begin{frame}{Descrevendo Circuitos L\'ogicos}
+L\'ogicas s\~ao linguagens formais para a representa\c{c}\~ao de conhecimento que permite que conclus\~oes possam ser tomadas.
+
+\vspace{0.2cm}
+\begin{columns}[T]
+  \begin{column}{0.65\textwidth}
+  \textbf{George Boole (1815-1864):} Matem\'atico Brit\^anico que atrav\'es de trabalhos publicados a partir de 1847 sobre An\'alise Matem\'atica da L\'ogica divulgou ideias sobre L\'ogica Simb\'olica. Assim, a L\'ogica apresentada por Arist\'oteles poderia ser apresentada por Equa\c{c}\~oes Alg\'ebricas.
+
+  Seu trabalho de 1954, intitulado \textbf{\textit{``Uma investiga\c{c}\~ao das leis do pensamento''}}, descreve o modo como tomamos decis\~oes l\'ogicas com base em circunst\^ancias \textbf{verdadeiras} ou \textbf{falsas}.
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    \centering
+    \includegraphics[height=0.75\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide02_fig01.jpeg}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item A \'Algebra Booleana \'e uma ferramenta matem\'atica que nos permite descrever rela\c{c}\~oes entre as entradas e as sa\'idas dos circuitos l\'ogicos como uma equa\c{c}\~ao alg\'ebrica (uma express\~ao Booleana).
+  \item A \'algebra booleana tem, de fato, apenas tr\^es opera\c{c}\~oes b\'asicas: {\color{corAzul}\textbf{OR (OU)}, \textbf{AND} (E) e \textbf{NOT} (INVERSOR).}
+  \item As vari\'aveis Booleanas n\~ao representam efetivamente n\'umeros, mas sim o estado da vari\'avel monitorada -- indica um \textbf{n\'ivel l\'ogico}.
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item A principal diferen\c{c}a entre a {\color{corAzul}\'Algebra Booleana }e a \'algebra convencional \'e que as constantes e vari\'aveis podem assumir apenas dois valores poss\'iveis:
+  \begin{itemize}
+    \item Em {\color{corLaranja}l\'ogica formal}, esses valores s\~ao {\color{corLaranja}\textit{true}} {\color{corLaranja}e} {\color{corLaranja}\textit{false}}.
+    \item Em {\color{corMagenta}sistemas digitais}, os valores s\~ao {\color{corMagenta}\textit{on}} {\color{corMagenta}e} {\color{corMagenta}\textit{off}}, {\color{corMagenta}1 e 0}, {\color{corMagenta}\textit{high}} {\color{corMagenta}e} {\color{corMagenta}\textit{low}}.
+  \end{itemize}
+  \item {\color{corAzul}Express\~oes booleanas }s\~ao criadas para executar opera\c{c}\~oes sobre vari\'aveis Booleanas.
+  \begin{itemize}
+    \item {\color{corLaranja}Operadores Booleanos} comuns s\~ao {\color{corLaranja}\textbf{\textit{AND}}, \textbf{OR} e \textbf{\textit{NOT}}}.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+Opera\c{c}\~oes b\'asicas
+
+\vfill
+\centering
+\includegraphics[height=0.7\textheight, width=0.95\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide05_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item O resultado de uma opera\c{c}\~ao booleana \'e obtido atrav\'es das chamadas {\color{corVermelho}\textbf{``Tabelas-Verdade''}.}
+  \item Um {\color{corAzul}Operador Booleano} pode ser descrito completamente usando a sua {\color{corVermelho}Tabela-Verdade}.
+  \item O operador {\color{corAzul}AND} \'e conhecido como {\color{corAzul}Produto Booleano}.
+  \item O operador {\color{corAzul}OR} \'e conhecido como {\color{corAzul}Soma Booleana}.
+  \item A opera\c{c}\~ao {\color{corAzul}NOT} (nega\c{c}\~ao ou ``n\~ao'') \'e conhecida como {\color{corAzul}Invers\~ao}.
+  \begin{itemize}
+    \item Essa opera\c{c}\~ao \'e frequentemente indicada por uma {\color{corLaranjaVermelho}``barra''} sobre a vari\'avel booleana.
+    \item Tamb\'em se utiliza um ap\'ostrofe ( {\color{corVermelho}\textbf{$\prime$}} ).
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\centering
+\includegraphics[height=0.75\textheight, width=0.92\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide07_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item Uma {\color{corAzul}fun\c{c}\~ao booleana }tem, pelo menos:
+  \begin{itemize}
+    \item Uma vari\'avel booleana.
+    \item Um operador booleano.
+    \item Uma entrada do conjunto \{0, 1\}.
+    \item Uma sa\'ida pertencente ao conjunto \{0, 1\}.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{columns}[T]
+  \begin{column}{0.58\textwidth}
+  \begin{itemize}
+    \item Como na {\color{corVermelho}\'Algebra usual}, opera\c{c}\~oes booleanas t\^em regras de {\color{corVermelho}preced\^encia}.
+    \begin{itemize}
+      \item O operador NOT tem a mais alta prioridade, seguido pelo AND e depois OR.
+      \item {\color{corAzul}Par\^enteses} podem ser usados para determinar outras prioridades.
+    \end{itemize}
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.38\textwidth}
+    \centering
+    \figplaceholder{0.7\textheight}{figura do slide 09 -- image4.emf (formato EMF; ver PPTX original)}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+  \begin{itemize}
+    \item Considere a fun\c{c}\~ao booleana:
+          \par\medskip
+          {\centering\includegraphics[width=0.8\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide10_fig02.png}\par}
+    \item Para tornar mais f\'acil a avalia\c{c}\~ao da fun\c{c}\~ao boolena, a {\color{corVermelho}tabela-verdade} cont\'em colunas adicionais (sombreadas) para mostrar a ava-lia\c{c}\~ao intermedi\'aria de partes da fun\c{c}\~ao.
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \centering
+    \includegraphics[height=0.75\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide10_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{columns}[T]
+  \begin{column}{0.45\textwidth}
+  \begin{itemize}
+    \item A partir da tabela-verdade, pode-se montar a express\~ao l\'ogica.
+    \item Tabela $\rightarrow$ Express\~ao para $F=1$.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lll}
+    $x=0$ & $y=1$ & $z=0$\\
+    $x=0$ & $y=1$ & $z=1$\\
+    $x=1$ & $y=0$ & $z=0$\\
+    $x=1$ & $y=1$ & $z=0$\\
+    $x=1$ & $y=1$ & $z=1$\\
+  \end{tabular}
+  \end{center}
+  \end{column}
+  \begin{column}{0.52\textwidth}
+    \centering
+    \includegraphics[height=0.6\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide10_fig01.png}
+  \end{column}
+\end{columns}
+
+\vspace{0.2cm}
+\begin{tcolorbox}[colback=caixaFundo,colframe=caixaBorda,halign=center,valign=center,width=0.75\textwidth]
+  $F = \bar{x}y\bar{z} + \bar{x}yz + x\bar{y}\bar{z} + xy\bar{z} + xyz = x\bar{z} + y$
+\end{tcolorbox}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item Considere a express\~ao $\bar{X} \cdot Y + X \cdot \bar{Y}$
+  \begin{itemize}
+    \item Podemos determinar sua \textbf{tabela verdade} atribuindo todos as combina\c{c}\~oes de valores poss\'iveis \`as vari\'aveis.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.6\textheight, width=0.85\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide12_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{columns}[T]
+  \begin{column}{0.56\textwidth}
+  A express\~ao $\bar{X} \cdot Y + X \cdot \bar{Y}$ costuma aparecer com muita frequ\^encia em \'algebra booleana.
+
+  Essa \'e a {\color{corVermelho}\textbf{OU EXCLUSIVO}} (disjun\c{c}\~ao exclusiva), chamada {\color{corVermelho}\textbf{XOR.}}
+
+  Denotada pelo s\'imbolo : $\oplus$
+
+  $X \oplus Y = \bar{X} \cdot Y + X \cdot \bar{Y}$
+  \end{column}
+  \begin{column}{0.40\textwidth}
+    \centering
+    \figplaceholder{0.6\textheight}{figura do slide 13 -- image13.emf (formato EMF; ver PPTX original)}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item Computadores Digitais cont\^em circuitos que implementam fun\c{c}\~oes Booleanas.
+  \item Quanto {\color{corVermelho}mais simples }for a fun\c{c}\~ao booleana, menor ser\'a o circuito resultante.
+  \begin{itemize}
+    \item {\color{corAzul}Circuitos mais simples s\~ao mais baratos de construir, consomem menos energia e s\~ao mais r\'apidos que circuitos complexos.}
+  \end{itemize}
+  \item Assim, \'e desej\'avel reduzir as fun\c{c}\~oes booleanas \`as suas formas mais simples.
+  \item H\'a uma variedade de {\color{corRoxo}identidades booleanas} para auxiliar nessa tarefa.
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+A maioria das identidades boolenas tem uma {\color{corAzulForte}forma AND (produto)} e uma {\color{corVermelhoForte}forma OR (soma):}
+
+\vfill
+\centering
+\includegraphics[height=0.7\textheight, width=0.8\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide15_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 16
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Inversor}
+\begin{itemize}
+  \item O inversor (circuito NOT) realiza a opera\c{c}\~ao denominada invers\~ao ou complementa\c{c}\~ao.
+  \item O inversor troca um n\'ivel l\'ogico para o n\'ivel l\'ogico oposto.
+  \begin{itemize}
+    \item Em termos de bit, ele troca $1 \leftrightarrow 0$.
+    \item O indicador de nega\c{c}\~ao \'e um pequeno c\'irculo que indica a \textbf{invers\~ao }ou complementa\c{c}\~ao quando ele aparece na entrada ou sa\'ida de qualquer elemento l\'ogico.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.15\textwidth}
+    \centering\includegraphics[height=0.22\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide16_fig01.png}
+  \end{column}
+  \begin{column}{0.25\textwidth}
+    \centering\includegraphics[height=0.11\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide16_fig03.png}
+  \end{column}
+  \begin{column}{0.55\textwidth}
+    \centering\includegraphics[height=0.19\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide16_fig02.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 17
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta E (AND)}
+\begin{itemize}
+  \item Uma porta AND produz uma sa\'ida de n\'ivel ALTO apenas quando \textbf{todas} as entradas forem n\'ivel ALTO. Quando qualquer uma das entradas for n\'ivel BAIXO, a sa\'ida ser\'a n\'ivel BAIXO.
+  \item Portanto, uma porta AND determina quando certas condi\c{c}\~oes s\~ao simultaneamente verdadeiras, conforme indicado pelos n\'iveis ALTOS em todas as entradas, produzindo um n\'ivel ALTO na sa\'ida.
+  \item Uma porta AND pode ter duas ou mais entradas e realizar uma opera\c{c}\~ao conhecida como \textbf{multiplica\c{c}\~ao l\'ogica}.
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.15\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide17_fig01.png}\hspace{1.5cm}%
+\includegraphics[height=0.06\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide17_fig02.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 18
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta E (AND)}
+Opera\c{c}\~ao com formas de onda nas entradas:
+
+\vspace{0.2cm}
+\begin{columns}[c]
+  \begin{column}{0.55\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide18_fig02.png}
+  \end{column}
+  \begin{column}{0.35\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide18_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 19
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta E (AND)}
+\centering
+\includegraphics[height=0.65\textheight, width=0.95\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide19_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 20
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta E (AND)}
+\centering
+\includegraphics[height=0.8\textheight, width=0.8\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide20_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 21
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta OU (OR)}
+\begin{itemize}
+  \item Uma porta OR produz um n\'ivel ALTO na sa\'ida quando \textbf{qualquer} das entradas for n\'ivel ALTO. A sa\'ida ser\'a n\'ivel BAIXO apenas quando todas as entradas estiverem em n\'ivel BAIXO.
+  \item Portanto, uma porta OR determina quando uma ou mais de suas entradas estiverem em n\'ivel ALTO e produz um n\'ivel ALTO na sa\'ida dela para indicar essa condi\c{c}\~ao.
+  \item Uma porta OR pode ter duas ou mais entradas e realiza o que conhecemos como \textbf{adi\c{c}\~ao l\'ogica}.
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.14\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide21_fig01.png}\hspace{1.5cm}%
+\includegraphics[height=0.06\textheight, keepaspectratio]{Figuras/3.PortasLogicas_slide21_fig02.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 22
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta OU (OR)}
+Opera\c{c}\~ao com Formas de Onda nas Entradas:
+
+\vspace{0.2cm}
+\begin{columns}[c]
+  \begin{column}{0.45\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide22_fig01.png}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide22_fig02.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 23
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta OU (OR)}
+\centering
+\includegraphics[height=0.7\textheight, width=0.85\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide23_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 24
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta OU EXCLUSIVO (EX-OR)}
+A sa\'ida de uma porta OR exclusivo (EX-OR) \'e n\'ivel ALTO apenas quando as duas entradas est\~ao em \textbf{n\'iveis l\'ogicos opostos}.
+
+\vspace{0.3cm}
+\begin{columns}[c]
+  \begin{column}{0.35\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide24_fig01.png}
+  \end{column}
+  \begin{column}{0.35\textwidth}
+    \centering$X = \bar{A} \cdot B + A \cdot \bar{B}$
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 25
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta OU EXCLUSIVO (EX-OR)}
+Opera\c{c}\~ao com Formas de Ondas nas Entradas:
+
+\vspace{0.2cm}
+\begin{columns}[c]
+  \begin{column}{0.45\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide25_fig01.png}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide25_fig02.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 26
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta OU EXCLUSIVO (EX-OR)}
+\begin{columns}[c]
+  \begin{column}{0.28\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide25_fig02.png}
+  \end{column}
+  \begin{column}{0.68\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide26_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 27
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta N\~AO E (NAND)}
+\begin{itemize}
+  \item O termo NAND \'e uma contra\c{c}\~ao de NOT-AND e implica numa fun\c{c}\~ao AND com uma sa\'ida complementada (invertida).
+  \item Uma porta NAND produz uma sa\'ida de n\'ivel BAIXO apenas quando \textbf{todas} as entradas estiverem em n\'ivel ALTO. Quando qualquer uma das entradas for n\'ivel BAIXO, a sa\'ida ser\'a n\'ivel ALTO.
+\end{itemize}
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide27_fig01.png}
+
+    \vspace{0.2cm}
+    \includegraphics[width=0.5\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide27_fig02.png}
+  \end{column}
+  \begin{column}{0.25\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide27_fig03.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 28
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta N\~AO E (NAND)}
+\centering
+\includegraphics[height=0.8\textheight, width=0.8\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide28_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 29
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta N\~AO OU (NOR)}
+\begin{itemize}
+  \item O termo NOR \'e a contra\c{c}\~ao de NOT-OR e implica numa fun\c{c}\~ao OR com a sa\'ida invertida (complementada).
+  \item Uma porta NOR produz uma sa\'ida de n\'ivel BAIXO quando \textbf{qualquer} uma de suas entradas for n\'ivel ALTO. Apenas quando todas as suas entradas estiverem em n\'ivel BAIXO \'e que a sa\'ida ser\'a n\'ivel ALTO.
+\end{itemize}
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.55\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide29_fig01.png}
+  \end{column}
+  \begin{column}{0.20\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide29_fig02.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 30
+% ==============================================================================
+\begin{frame}{Portas L\'ogicas -- Porta N\~AO OU (NOR)}
+\centering
+\includegraphics[height=0.75\textheight, width=0.85\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide30_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 31
+% ==============================================================================
+\begin{frame}{L\'ogica de Fun\c{c}\~oes Fixas}
+\begin{itemize}
+  \item As duas principais tecnologias de circuito integrado (CI) usadas para implementar portas l\'ogicas s\~ao \textbf{CMOS} e \textbf{TTL}.
+  \item As opera\c{c}\~oes l\'ogicas NOT, AND, OR, NAND, NOR e EX-OR s\~ao as mesmas independente da tecnologia de CI usada; ou seja, uma porta AND tem a mesma fun\c{c}\~ao l\'ogica se for implementada com CMOS ou TTL.
+  \item A tecnologia de Semicondutor de \'Oxido Met\'alico Complementar (CMOS -- \textit{Complementary Metal-Oxide Semiconductor}) \'e implementada com transistor de efeito de campo. A tecnologia da L\'ogica Transistor-Transistor (TTL -- \textit{Transistor-Transistor Logic}) \'e implementada com transistores de jun\c{c}\~ao bipolar.
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 32
+% ==============================================================================
+\begin{frame}{L\'ogica de Fun\c{c}\~oes Fixas}
+\begin{itemize}
+  \item Todas as opera\c{c}\~oes l\'ogicas b\'asicas, NOT, AND, OR, NAND, NOR, EX-OR e EX-NOR est\~ao dispon\'iveis nas tecnologias CMOS e TTL.
+  \item Al\'em disso, portas com buffers nas sa\'idas tamb\'em s\~ao disponibilizadas para acionar cargas que necessitam de correntes maiores. Os tipos de configura\c{c}\~oes de portas tipicamente dispon\'iveis na forma de CIs s\~ao identificados pelos dois \'ultimos d\'igitos na designa\c{c}\~ao da s\'erie 74, por ex. 74LSxx.
+\end{itemize}
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.58\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide32_fig01.png}
+  \end{column}
+  \begin{column}{0.20\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide32_fig03.png}
+  \end{column}
+  \begin{column}{0.18\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/3.PortasLogicas_slide32_fig02.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 33
+% ==============================================================================
+\begin{frame}{Circuitos Integrados}
+\centering
+\includegraphics[height=0.8\textheight, width=0.75\textwidth, keepaspectratio]{Figuras/3.PortasLogicas_slide33_fig01.png}
+\end{frame}
+
+\end{document}
