@@ -1,0 +1,837 @@
+\documentclass[t,fleqn,12pt,aspectratio=169]{beamer}  %  1610, 169, 149, 54, 43 and 32
+\input{/Users/Masili/UNICEP/Aulas/Preamble_slides.tex}
+
+\title{Circuitos Digitais}
+\author{Prof.~Dr.~Mauro Masili}
+\date{}
+
+\begin{document}
+
+% Cor extraida do PPTX original
+\definecolor{corVermelho}{HTML}{C00000}
+
+% ==============================================================================
+% SLIDE 1
+% ==============================================================================
+\frame{\titlepage}
+
+% ==============================================================================
+% SLIDE 2
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{columns}[T]
+  \begin{column}{0.75\textwidth}
+  \begin{itemize}
+    \item Em 1854, \textbf{George Boole} publicou um trabalho intitulado ``Uma Investiga\c{c}\~ao das leis do Pensamento'', sobre as quais s\~ao fundadas as teorias Matem\'aticas de L\'ogica e Probabilidades (\textit{An Investigation of the Laws of Thought}).
+    \item Foi nessa publica\c{c}\~ao que uma ``\'algebra l\'ogica'', conhecida hoje em dia como \'Algebra Booleana, foi formulada.
+    \begin{itemize}
+      \item \textbf{A \'Algebra Booleana \'e uma forma conveniente e sistem\'atica de expressar e analisar a opera\c{c}\~ao de circuitos l\'ogicos}.
+    \end{itemize}
+    \item \textbf{Claude Shannon} foi o primeiro a aplicar o trabalho de Boole na an\'alise e projeto de circuitos l\'ogicos. Em 1938, Shannon escreveu uma tese no MIT intitulada \textit{A Symbolic Analysis of Relay and Switching Circuits}.
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.23\textwidth}
+    \centering
+    \includegraphics[height=0.20\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide02_fig01.jpeg}
+
+    \footnotesize George Boole (1815--1864), matem\'atico e fil\'osofo brit\^anico.
+
+    \vspace{0.2cm}
+    \includegraphics[height=0.20\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide02_fig02.jpeg}
+
+    \footnotesize Claude Shannon (1916--2001), matem\'atico, engenheiro eletr\^onico e cript\'ografo americano, conhecido como ``o pai da teoria da informa\c{c}\~ao''.
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item A {\color{corVermelho}\textbf{\'Algebra Booleana}} \'e a matem\'atica dos sistemas digitais. Um conhecimento b\'asico da \'Algebra Booleana \'e indispens\'avel para o estudo e an\'alise de circuitos l\'ogicos.
+  \begin{itemize}
+    \item Uma vari\'avel \'e um s\'imbolo (geralmente uma letra mai\'uscula em it\'alico) usado para representar uma grandeza l\'ogica. Qualquer vari\'avel simples pode ter um valor 1 ou 0.
+    \item O complemento \'e o inverso de uma vari\'avel e \'e indicado por uma barra sobre a vari\'avel.
+    \item Uma literal \'e a vari\'avel ou o complemento de uma vari\'avel.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item \textbf{Adi\c{c}\~ao Booleana:}
+  \begin{itemize}
+    \item Equivale \`a opera\c{c}\~ao \textbf{OR} e as regras b\'asicas s\~ao ilustradas com suas rela\c{c}\~oes com a porta OR da seguinte forma:
+  \end{itemize}
+  \item Na \textbf{\'Algebra Booleana}, um termo-soma \'e uma \textbf{soma de literais (vari\'aveis)}. Em \textbf{circuitos l\'ogicos}, um termo-soma \'e produzido por uma \textbf{opera\c{c}\~ao OR}.
+  \item Um termo-soma ser\'a igual a 1 quando uma ou mais das literais no termo for 1. Um termo-soma ser\'a igual a 0 somente se cada uma das literais for 0.
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.35\textheight, width=0.6\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide04_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\centering
+\includegraphics[height=0.65\textheight, width=0.95\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide05_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item \textbf{Multiplica\c{c}\~ao Booleana:}
+  \begin{itemize}
+    \item Equivale \`a opera\c{c}\~ao \textbf{AND} e as regras b\'asicas s\~ao ilustradas com as rela\c{c}\~oes com a porta AND a seguir:
+  \end{itemize}
+  \item Na \textbf{\'Algebra Booleana}, um termo-produto \'e o \textbf{produto de literais}. Em \textbf{circuitos l\'ogicos}, um termo-produto \'e produzido por uma \textbf{opera\c{c}\~ao AND}.
+  \item Um termo-produto \'e igual a 1 apenas se cada uma das literais no termo for 1. Um termo-produto \'e igual a 0 quando uma ou mais das literais for 0.
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.35\textheight, width=0.6\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide06_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\centering
+\includegraphics[height=0.6\textheight, width=\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide07_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item Assim como em outras \'areas da matem\'atica, existem certas regras bem-desenvolvidas e leis que t\^em que ser seguidas para aplicar adequadamente a \'Algebra Booleana. As mais importantes s\~ao apresentadas a seguir.
+  \item As leis b\'asicas da \'Algebra Booleana -- as \textbf{leis comutativas }para a adi\c{c}\~ao e multiplica\c{c}\~ao, as \textbf{leis associativas }para a adi\c{c}\~ao e multiplica\c{c}\~ao e a \textbf{lei distributiva }-- s\~ao as mesmas que para a \'algebra comum.
+  \item Cada uma das leis ser\'a ilustrada com duas ou tr\^es vari\'aveis, por\'em o n\'umero de vari\'aveis n\~ao \'e limitado para essas leis.
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\centering
+\includegraphics[height=0.8\textheight, width=0.7\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide09_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\centering
+\includegraphics[height=0.85\textheight, width=0.65\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide10_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\centering
+\includegraphics[height=0.75\textheight, width=0.85\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide11_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12
+% ==============================================================================
+\begin{frame}{\'Algebra Booleana}
+\begin{itemize}
+  \item \textbf{Regras da \'Algebra Booleana}
+  \begin{itemize}
+    \item A tabela a seguir apresenta uma lista de 12 regras b\'asicas \'uteis na manipula\c{c}\~ao e simplifica\c{c}\~ao de express\~oes Booleanas.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.6\textheight, width=0.7\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide12_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13
+% ==============================================================================
+\begin{frame}{Teoremas de De Morgan}
+\begin{columns}[T]
+  \begin{column}{0.62\textwidth}
+  \begin{itemize}
+    \item \textbf{Augustus De Morgan}, um matem\'atico que conheceu Boole, prop\^os dois teoremas que representam uma parte importante da \'Algebra Booleana.
+    \item Em termos pr\'aticos, os teoremas de De Morgan fornecem uma equival\^encia entre as portas NAND $\leftrightarrow$ NOR.
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.35\textwidth}
+    \centering
+    \includegraphics[height=0.7\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide13_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14
+% ==============================================================================
+\begin{frame}{Teoremas de De Morgan}
+\begin{itemize}
+  \item Primeiro teorema de De Morgan:
+  \begin{itemize}
+    \item O \textbf{complemento de um produto de vari\'aveis \'e igual a soma dos complementos das vari\'aveis}.
+    \item Dizendo de outra forma, o complemento de duas ou mais vari\'aveis submetidas a uma opera\c{c}\~ao AND \'e equivalente a uma opera\c{c}\~ao OR entre os complementos das vari\'aveis individuais.
+    \item A f\'ormula que expressa esse teorema para duas vari\'aveis \'e:
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.10\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide14_fig01.png}
+
+\vspace{0.15cm}
+\includegraphics[height=0.35\textheight, width=0.75\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide14_fig02.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15
+% ==============================================================================
+\begin{frame}{Teoremas de De Morgan}
+\begin{itemize}
+  \item Segundo teorema de De Morgan:
+  \begin{itemize}
+    \item O \textbf{complemento de uma soma de vari\'aveis \'e igual ao produto do complemento das vari\'aveis}.
+    \item Dizendo de outra forma, o complemento de duas ou mais vari\'aveis submetidas a uma opera\c{c}\~ao OR \'e equivalente a uma opera\c{c}\~ao AND entre os complementos das vari\'aveis individuais.
+    \item A f\'ormula para a express\~ao desse teorema para duas vari\'aveis \'e:
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.10\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide15_fig01.png}
+
+\vspace{0.15cm}
+\includegraphics[height=0.35\textheight, width=0.75\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide15_fig02.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 16
+% ==============================================================================
+\begin{frame}{Teoremas de De Morgan}
+\begin{itemize}
+  \item \textbf{Aplicando os Teoremas de De Morgan}
+  \begin{itemize}
+    \item Os procedimentos a seguir ilustram a aplica\c{c}\~ao dos teoremas de De Morgan e da \'Algebra Booleana.
+    \item Exemplificamos com a seguinte express\~ao:
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.15\textheight, width=0.5\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide16_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 17
+% ==============================================================================
+\begin{frame}{Teoremas de De Morgan}
+\centering
+\includegraphics[height=0.15\textheight, width=0.8\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide17_fig01.png}
+
+\vspace{0.2cm}
+\includegraphics[height=0.7\textheight, width=0.8\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide17_fig02.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 18
+% ==============================================================================
+\begin{frame}{Teoremas de De Morgan}
+\centering
+\includegraphics[height=0.65\textheight, width=0.95\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide18_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 19
+% ==============================================================================
+\begin{frame}{An\'alise Booleana de Circuitos L\'ogicos}
+\begin{itemize}
+  \item \textbf{Express\~ao Booleana para um Circuito L\'ogico}
+  \begin{itemize}
+    \item Para obter a express\~ao Booleana para um dado circuito l\'ogico, comece pelas entradas mais \`a esquerda e, percorrendo o circuito at\'e a sa\'ida final, escreva a express\~ao para cada porta l\'ogica.
+    \item Por exemplo:
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.4\textheight, width=0.75\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide19_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 20
+% ==============================================================================
+\begin{frame}{An\'alise Booleana de Circuitos L\'ogicos}
+\begin{columns}[T]
+  \begin{column}{0.52\textwidth}
+  \begin{itemize}
+    \item \textbf{Construindo uma Tabela-verdade para um Circuito L\'ogico}
+    \begin{itemize}
+      \item Uma vez que a express\~ao Booleana para um dado circuito l\'ogico foi determinada, uma tabela verdade que mostra a sa\'ida para todos os valores poss\'iveis das vari\'aveis de entrada pode ser desenvolvida.
+      \item O procedimento requer que avaliemos a express\~ao Booleana para todas as combina\c{c}\~oes poss\'iveis dos valores das vari\'aveis de entrada.
+      \item No caso do circuito visto no exemplo anterior existem quatro vari\'aveis de entrada (A, B, C e D) sendo poss\'ivel portanto dezesseis combina\c{c}\~oes de valores ($2^4 = 16$).
+    \end{itemize}
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \centering
+    \includegraphics[height=0.8\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide20_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 21
+% ==============================================================================
+\begin{frame}{An\'alise Booleana de Circuitos L\'ogicos}
+\begin{itemize}
+  \item \textbf{Simplifica\c{c}\~ao usando \'Algebra Booleana}
+  \begin{itemize}
+    \item Ao aplicarmos a \'Algebra Booleana, muitas vezes podemos reduzir uma determinada express\~ao para a sua forma mais simples ou transform\'a-la em um formato mais conveniente a fim de implementar a express\~ao mais eficientemente.
+    \item Uma \textbf{express\~ao Booleana simplificada usa a menor quantidade de portas poss\'ivel }para implementar uma dada express\~ao.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 22
+% ==============================================================================
+\begin{frame}{An\'alise Booleana de Circuitos L\'ogicos}
+\centering
+\includegraphics[height=0.85\textheight, width=0.75\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide22_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 23
+% ==============================================================================
+\begin{frame}{An\'alise Booleana de Circuitos L\'ogicos}
+\begin{itemize}
+  \item \textbf{Simplifica\c{c}\~ao usando \'Algebra Booleana}
+  \begin{itemize}
+    \item A Fig. abaixo mostra que o processo de simplifica\c{c}\~ao dado no exemplo anterior reduziu significativamente o n\'umero de portas l\'ogicas necess\'arias para implementar a express\~ao.
+    \item A parte (a) dessa Fig. mostra que cinco portas s\~ao necess\'arias para implementar a express\~ao na sua forma original; entretanto, apenas duas portas s\~ao necess\'arias para a express\~ao simplificada, mostrada na parte (b).
+    \item \'E importante perceber que esses dois circuitos de portas s\~ao equivalentes. Ou seja, para qualquer combina\c{c}\~ao de n\'iveis nas entradas A, B e C temos a mesma sa\'ida para qualquer um dos dois circuitos
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.3\textheight, width=0.55\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide23_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 24
+% ==============================================================================
+\begin{frame}{An\'alise Booleana de Circuitos L\'ogicos}
+\centering
+\includegraphics[height=0.8\textheight, width=0.55\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide24_fig01.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 25
+% ==============================================================================
+\begin{frame}{An\'alise Booleana de Circuitos L\'ogicos}
+\centering
+\includegraphics[height=0.32\textheight, width=0.7\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide25_fig01.png}
+
+\vspace{0.2cm}
+\includegraphics[height=0.5\textheight, width=0.7\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide25_fig02.png}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 26
+% ==============================================================================
+\begin{frame}{Formas Padronizadas de Express\~oes Booleanas}
+\begin{itemize}
+  \item Todas as express\~oes Booleanas, independente das suas formas, podem ser convertidas em qualquer uma das duas formas padr\~ao: a forma de \textbf{soma-de-produtos} e a forma de \textbf{produto-de-somas}.
+  \item A padroniza\c{c}\~ao faz a avalia\c{c}\~ao, simplifica\c{c}\~ao e implementa\c{c}\~ao de express\~oes Booleanas de forma muito mais sistem\'atica e f\'acil.
+  \item \textbf{A Forma de soma-de-produtos:}
+  \begin{itemize}
+    \item Um \textbf{termo-produto} \'e definido como um termo que consiste em produto (multiplica\c{c}\~ao Booleana) de literais (vari\'aveis ou seus complementos). Quando dois ou mais termos-produto s\~ao somados por uma adi\c{c}\~ao Booleana, a express\~ao resultante \'e uma \textbf{soma-de-produtos}. Por ex.:
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.30\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide26_fig02.png}
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide26_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 27
+% ==============================================================================
+\begin{frame}{Formas Padronizadas de Express\~oes Booleanas}
+\begin{itemize}
+  \item \textbf{A Forma de Produto-de-Somas:}
+  \begin{itemize}
+    \item Um \textbf{termo-soma} \'e como um termo que consiste de uma soma (adi\c{c}\~ao Booleana) de literais (as vari\'aveis ou seus complementos). Quando dois ou mais termos-soma s\~ao multiplicados, a express\~ao resultante \'e um \textbf{produto-de-somas}. Por ex.:
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.38\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide27_fig01.png}
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \centering\includegraphics[width=\linewidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide27_fig02.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 28
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item O \textbf{mapa de Karnaugh} \'e um m\'etodo gr\'afico usado para simplificar uma equa\c{c}\~ao l\'ogica ou para converter uma tabela-verdade no circuito l\'ogico correspondente, de maneira simples e met\'odica.
+  \item Um mapa de Karnaugh prov\^e um m\'etodo sistem\'atico para simplifica\c{c}\~ao de express\~oes Booleanas e, se usado adequadamente, produz a express\~ao mais simples poss\'ivel, conhecida como express\~ao m\'inima.
+  \item Um mapa de Karnaugh \'e similar a uma tabela-verdade porque todos os valores poss\'iveis das vari\'aveis de entrada e a sa\'ida resultante para cada valor est\~ao presentes no mapa.
+  \item Em vez de estar organizado em colunas e linhas como uma tabela-verdade, o mapa de Karnaugh \'e um arranjo de c\'elulas no qual cada c\'elula representa um valor bin\'ario das vari\'aveis de entrada. As c\'elulas s\~ao arranjadas de forma que a simplifica\c{c}\~ao de uma dada express\~ao \'e obtida simplesmente fazendo um agrupamento adequado de c\'elulas.
+  \item O n\'umero de c\'elulas num mapa de Karnaugh \'e igual ao n\'umero total de combina\c{c}\~oes poss\'iveis das vari\'aveis de entrada que \'e igual ao n\'umero de linhas na tabela-verdade. Para o caso de tr\^es vari\'aveis, o n\'umero de c\'elulas \'e $2^3 = 8$. Para quatro vari\'aveis, o n\'umero de c\'elulas \'e $2^4 = 16$.
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 29
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Formato do mapa de Karnaugh:}
+  \begin{itemize}
+    \item O mapa de Karnaugh, assim como uma tabela-verdade, \'e um meio de mostrar a rela\c{c}\~ao entre as entradas l\'ogicas e a sa\'ida desejada.
+    \item As Figs. a seguir mostram tr\^es exemplos de mapas, para duas, tr\^es e quatro vari\'aveis, em conjunto com as tabelas-verdade correspondentes.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.35\textheight, width=0.75\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide29_fig01.png}
+
+\vspace{0.15cm}
+\footnotesize Mapa de Karnaugh e tabela-verdade para duas vari\'aveis.
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 30
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\centering
+\includegraphics[height=0.6\textheight, width=0.85\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide30_fig01.png}
+
+\vspace{0.15cm}
+\footnotesize Mapa de Karnaugh e tabela-verdade para tr\^es vari\'aveis.
+\end{frame}
+
+% ==============================================================================
+% SLIDE 31
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\centering
+\includegraphics[height=0.72\textheight, width=0.75\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide31_fig01.png}
+
+\vspace{0.15cm}
+\footnotesize Mapa de Karnaugh e tabela-verdade para quatro vari\'aveis.
+\end{frame}
+
+% ==============================================================================
+% SLIDE 32
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item Os exemplos anteriores ilustram os seguintes pontos importantes:
+  \begin{itemize}
+    \item A tabela-verdade fornece o valor da sa\'ida X para cada combina\c{c}\~ao de valores de entrada. O mapa fornece a mesma informa\c{c}\~ao em um formato diferente.
+    \item Cada linha na tabela-verdade corresponde a um quadrado no mapa. Por exemplo, na Fig. (a), a condi\c{c}\~ao $A=0$, $B=0$ na tabela-verdade corresponde ao quadrado /A/B no mapa. Visto que a tabela-verdade mostra $X=1$ para esse caso, \'e colocado um 1 no quadrado /A/B no mapa. Da mesma maneira, a condi\c{c}\~ao $A=1$, $B=1$ na tabela-verdade corresponde ao quadrado AB no mapa. Visto que $X=1$ nesse caso, um 1 \'e colocado no quadrado AB. Todos os outros quadrados s\~ao preenchidos com 0s. Essa mesma ideia \'e usada nos mapas de tr\^es ou quatro vari\'aveis mostrados nas Figs. anteriores.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.25\textheight, width=0.65\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide29_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 33
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item Os quadrados do mapa s\~ao nomeados de modo que quadrados adjacentes horizontalmente difiram apenas em uma vari\'avel.
+  \item Por exemplo, o quadrado do canto superior esquerdo no mapa de quatro vari\'aveis \'e /A/B/C/D, enquanto o imediatamente \`a direita \'e /A/B/CD (apenas a vari\'avel D \'e diferente). Da mesma forma, quadrados adjacentes verticalmente diferem apenas em uma vari\'avel. Por exemplo, o do canto superior esquerdo do mapa de quatro vari\'aveis \'e /A/B/C/D, enquanto o diretamente abaixo dele \'e /AB/C/D (apenas a vari\'avel B \'e diferente).
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.4\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide33_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 34
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+Observe ainda que cada quadrado da linha superior \'e considerado adjacente ao correspondente na linha inferior. Por exemplo, o quadrado /A/BCD na linha superior \'e adjacente ao quadrado A/BCD na linha inferior, visto que um difere do outro apenas na vari\'avel A. Voc\^e pode imaginar que a parte superior do mapa foi dobrada de forma a tocar aparte inferior, assim como os quadrados da coluna mais \`a esquerda s\~ao adjacentes aos quadrados da coluna mais \`a direita.
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.28\textwidth}
+    \centering\includegraphics[height=0.4\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide33_fig01.png}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \centering\includegraphics[height=0.4\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide34_fig01.png}
+  \end{column}
+\end{columns}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 35
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+Para que os quadrados adjacentes, tanto na vertical quanto na horizontal, difiram apenas de uma vari\'avel, as denomina\c{c}\~oes, de cima para baixo, t\^em de ser feitas na ordem mostrada: /A/B, /AB, \textbf{AB}, A/B. O mesmo se aplica \`as denomina\c{c}\~oes de vari\'aveis da esquerda para a direita: /C/D, /CD, \textbf{CD}, C/D.
+
+\vfill
+\centering
+\includegraphics[height=0.45\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide33_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 36
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+Uma vez que um mapa seja preenchido com 0s e 1s, a express\~ao na forma de soma-de-produtos para a sa\'ida X pode ser obtida fazendo-se a opera\c{c}\~ao OR dos quadrados que cont\^em 1. No mapa de tr\^es vari\'aveis na Fig. (b) abaixo, os quadrados /A/B/C, /A/BC, /AB/C e AB/C cont\^em 1, de forma que:
+
+\vfill
+\centering
+\includegraphics[height=0.08\textheight, width=0.5\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide36_fig01.png}
+
+\vspace{0.15cm}
+\includegraphics[height=0.4\textheight, width=0.65\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide30_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 37
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Agrupamento de quadros}
+  \begin{itemize}
+    \item A express\~ao para a sa\'ida $X$ pode ser simplificada combinando adequadamente os quadros do mapa de Karnaugh que cont\^em 1.
+    \item O processo de combina\c{c}\~ao desses 1s \'e denominado \textbf{agrupamento}.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 38
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{columns}[T]
+  \begin{column}{0.68\textwidth}
+  \begin{itemize}
+    \item \textbf{Agrupamento de dois quadros (pares)}
+    \begin{itemize}
+      \item A Fig. (a) \'e o mapa para uma determinada tabela-verdade de tr\^es vari\'aveis. Esse mapa cont\'em um par de 1s adjacentes verticalmente; o primeiro representa /AB/C e o segundo, AB/C.
+      \item Observe que nesses dois termos a vari\'avel A aparece na forma normal e complementada (invertida), enquanto B e C permanecem inalteradas. Esses dois termos podem ser agrupados (combinados) \textbf{resultando na elimina\c{c}\~ao da vari\'avel A}, visto que ela aparece nos dois termos nas formas complementada e n\~ao complementada.
+      \item O mesmo princ\'ipio \'e v\'alido para qualquer par de 1s adjacentes vertical ou horizontalmente.
+      \item A Fig. (b) mostra um exemplo de dois 1s adjacentes horizontalmente. Esses dois 1s podem ser agrupados eliminando a vari\'avel C, visto que ela aparece nas formas complementada e n\~ao complementada, resultando em X=/AB.
+    \end{itemize}
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.25\textwidth}
+    \centering
+    \includegraphics[height=0.32\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide38_fig01.png}
+
+    \vspace{0.2cm}
+    \includegraphics[height=0.32\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide38_fig02.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 39
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Agrupamento de dois quadros (pares)}
+  \begin{itemize}
+    \item Outro exemplo \'e mostrado na Fig. (c). Nesse mapa, as linhas superior e inferior de quadros s\~ao consideradas adjacentes. Assim, os dois 1s nesse mapa podem ser agrupados, gerando como resultado /A/B/C + A/B/C=/B/C.
+    \item A Fig. (d) mostra um caso geral com agrupamento na horizontal e nas bordas.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.25\textwidth}
+    \centering\includegraphics[height=0.35\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide39_fig01.png}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    \centering\includegraphics[height=0.35\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide39_fig02.png}
+  \end{column}
+\end{columns}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 40
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Agrupamento de quatro quadros (quartetos)}
+  \begin{itemize}
+    \item Um mapa pode conter um grupo de quatro 1s adjacentes entre si, denominado quarteto. A Fig. a seguir mostra v\'arios exemplos de quartetos.
+    \item Na parte (a) da Fig., os quatro 1s s\~ao adjacentes verticalmente, e na parte (b), horizontalmente. O mapa na Fig. (c) cont\'em quatro 1s formando um quadrado, sendo considerados adjacentes entre si.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.45\textheight, width=0.8\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide40_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 41
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Agrupamento de quatro quadros (quartetos)}
+  \begin{itemize}
+    \item Os quatro 1s na Fig. (d) tamb\'em s\~ao, assim como os quatro 1s do mapa na Fig. (e) porque, conforme mencionado anteriormente, as linhas superior e inferior s\~ao adjacentes entre si, assim como as colunas mais \`a esquerda e mais \`a direita.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.5\textheight, width=0.65\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide41_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 42
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{columns}[T]
+  \begin{column}{0.68\textwidth}
+  \begin{itemize}
+    \item \textbf{Agrupamento de quatro quadros (quartetos)}
+    \begin{itemize}
+      \item Quando um quarteto \'e agrupado, o termo resultante conter\'a apenas as vari\'aveis que n\~ao alteram a forma considerando todos os quadros 1s do quarteto.
+      \item Assim, a express\~ao resultante para $X$ na Fig. (a) \'e simplesmente $X = C$.
+    \end{itemize}
+  \end{itemize}
+
+  \vfill
+  \centering
+  \includegraphics[height=0.2\textheight, width=0.45\linewidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide42_fig02.png}
+  \end{column}
+  \begin{column}{0.22\textwidth}
+    \centering
+    \includegraphics[height=0.75\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide42_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 43
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Agrupamento de oito quadros (octetos)}
+  \begin{itemize}
+    \item Um grupo de oito 1s adjacentes entre si \'e denominado octeto. V\'arios exemplos de octetos s\~ao mostrados na Fig. a seguir. Quando um octeto \'e agrupado em um mapa de quatro vari\'aveis, tr\^es s\~ao eliminadas, porque apenas uma vari\'avel permanece inalterada.
+    \item Por exemplo, a an\'alise do agrupamento dos oito quadros 1s na Fig. (a) mostra que apenas a vari\'avel B se mant\'em na mesma forma para os oito quadros: as outras vari\'aveis aparecem nas formas complementada e n\~ao complementada. Assim, para esse mapa, $X = B$. Pode-se verificar os resultados para os outros exemplos.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 44
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{columns}[T]
+  \begin{column}{0.55\textwidth}
+  \begin{itemize}
+    \item \textbf{Agrupamento de oito quadros (octetos)}
+    \begin{itemize}
+      \item Um grupo de oito 1s adjacentes entre si \'e denominado octeto.
+      \begin{itemize}
+        \item V\'arios exemplos de octetos s\~ao mostrados na Fig.
+      \end{itemize}
+      \item Quando um octeto \'e agrupado em um mapa de quatro vari\'aveis, tr\^es s\~ao eliminadas, porque apenas uma vari\'avel permanece inalterada.
+      \item Por ex., a an\'alise do agrupamento dos oito quadros 1s na Fig. (a) mostra que apenas a vari\'avel $B$ se mant\'em na mesma forma para os oito quadros.
+      \begin{itemize}
+        \item As outras vari\'aveis aparecem nas formas complementada e n\~ao complementada. Assim, para esse mapa, $X = B$. Pode-se verificar os resultados para os outros exemplos.
+      \end{itemize}
+    \end{itemize}
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.40\textwidth}
+    \centering
+    \includegraphics[height=0.8\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide44_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 45
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Processo completo de simplifica\c{c}\~ao:}
+  \begin{itemize}
+    \item Construa o mapa e coloque os 1s nos quadros que correspondem aos 1s na tabela-verdade. Coloque 0s nos outros quadros.
+    \item Analise o mapa quanto aos 1s adjacentes e agrupe os \textbf{1s que n\~ao sejam adjacentes }a quaisquer outros 1s. Esses s\~ao denominados \textbf{1s isolados}.
+    \item Em seguida, procure os 1s que s\~ao adjacentes a somente um outro 1. \textbf{Agrupe todo par }que cont\'em tal 1.
+    \item \textbf{Agrupe qualquer octeto}, mesmo que contenha alguns 1s que j\'a tenham sido agrupados.
+    \item \textbf{Agrupe qualquer quarteto }que contenha um ou mais 1s que ainda n\~ao tenham sido agrupados, certificando-se de usar o menor n\'umero de agrupamentos.
+    \item \textbf{Agrupe quaisquer pares }necess\'arios para incluir 1s que ainda n\~ao tenham sido agrupados, certificando-se de usar o menor n\'umero de agrupamentos.
+    \item Forme a soma OR de todos os termos gerados por cada grupo.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 46
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Exemplo:}
+  \begin{itemize}
+    \item A Fig. abaixo mostra um mapa para um problema de quatro vari\'aveis. Vamos supor que o mapa tenha sido obtido a partir da tabela-verdade do problema (passo 1). Os quadrados est\~ao numerados por conveni\^encia para identificar cada grupo. Use os passos 2--7 do processo de simplifica\c{c}\~ao para reduzir o mapa a uma express\~ao soma-de-produtos.
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.5\textheight, width=0.65\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide46_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 47
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\textbf{Exemplos:}
+
+\vfill
+\centering
+\includegraphics[height=0.3\textheight, width=0.5\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide47_fig01.png}
+
+\vspace{0.2cm}
+\includegraphics[height=0.35\textheight, width=0.55\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide47_fig02.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 48
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Condi\c{c}\~oes de irrelev\^ancia (\textbf{\textit{don't-care}})}
+  \begin{itemize}
+    \item Alguns circuitos l\'ogicos podem ser projetados de modo que existam certas condi\c{c}\~oes de entrada para as quais n\~ao existem n\'iveis de sa\'ida especificados, em geral, porque essas condi\c{c}\~oes de entrada nunca ocorrer\~ao. Em outras palavras, existem certas combina\c{c}\~oes para os n\'iveis de entrada em que \'e irrelevante (\textit{don't-care}) se a sa\'ida \'e n\'ivel ALTO ou BAIXO. Tal como no exemplo abaixo.
+    \item Nesse caso, a sa\'ida z n\~ao \'e especificada nem como 0 nem como 1 para as condi\c{c}\~oes A, B, C=1, 0, 0 e A, B, C=0, 1, 1. Em vez de n\'iveis, \textbf{um ``x'' \'e mostrado para essas condi\c{c}\~oes}. O x representa a condi\c{c}\~ao de irrelev\^ancia (\textit{don't-care}).
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.35\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide48_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 49
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{itemize}
+  \item \textbf{Condi\c{c}\~oes de irrelev\^ancia (\textbf{\textit{don't-care}})}
+  \begin{itemize}
+    \item Uma condi\c{c}\~ao de irrelev\^ancia pode acontecer por v\'arias raz\~oes, mais comumente em algumas situa\c{c}\~oes das combina\c{c}\~oes de entrada que nunca ocorrer\~ao; assim, n\~ao h\'a sa\'ida especificada para essas condi\c{c}\~oes.
+    \item \textbf{Um projetista de circuito est\'a livre para fazer a sa\'ida ser 0 ou 1 para qualquer condi\c{c}\~ao de irrelev\^ancia}, podendo com isso gerar uma express\~ao de sa\'ida mais simples.
+    \item Por exemplo, o mapa de Karnaugh para tabela-verdade anterior \'e mostrado na Fig. abaixo com um x colocado nos quadrados A/B/C e /ABC. Nesse caso, o projetista deve alterar o x no quadrado A/B/C para 1 e o x no quadrado /ABC para 0, visto que isso produz um quarteto que pode ser agrupado para gerar z=A.
+    \item Sempre que ocorrerem condi\c{c}\~oes de irrelev\^ancia, temos de decidir qual x ser\'a alterado para 0 e qual para 1, de modo a gerar o melhor agrupamento no mapa (isto \'e, a express\~ao mais simplificada).
+  \end{itemize}
+\end{itemize}
+
+\vfill
+\centering
+\includegraphics[height=0.25\textheight, width=0.45\textwidth, keepaspectratio]{Figuras/4.AlgebraBooleana_slide49_fig01.png}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% SLIDE 50
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\begin{columns}[T]
+  \begin{column}{0.75\textwidth}
+  \begin{itemize}
+    \item \textbf{Exemplo:}
+    \begin{itemize}
+      \item Vamos projetar um circuito l\'ogico que controla uma porta de elevador em um pr\'edio de tr\^es andares. O circuito na Fig. tem quatro entradas. $M$ \'e um sinal l\'ogico que indica quando o elevador est\'a se movendo ($M=1$) ou parado ($M=0$). $F1$, $F2$ e $F3$ s\~ao os sinais indicadores dos andares que s\~ao normalmente n\'ivel BAIXO, passando para n\'ivel ALTO apenas quando o elevador estiver posicionado em determinado andar.
+      \item Por exemplo, quando estiver no segundo andar, $F2=1$ e $F1=F3=0$.
+      \item A sa\'ida do circuito \'e o sinal ABRIR que normalmente \'e n\'ivel BAIXO e vai para o ALTO quando a porta do elevador precisar ser aberta. Podemos preencher a tabela-verdade para a sa\'ida ABRIR, conforme se segue:
+    \end{itemize}
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.18\textwidth}
+    \centering
+    \includegraphics[height=0.5\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide50_fig01.png}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 51
+% ==============================================================================
+\begin{frame}{Mapa de Karnaugh}
+\textbf{Exemplo:}
+
+\vfill
+\begin{columns}[c]
+  \begin{column}{0.25\textwidth}
+    \centering\includegraphics[height=0.6\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide51_fig01.png}
+  \end{column}
+  \begin{column}{0.65\textwidth}
+    \centering\includegraphics[height=0.5\textheight, keepaspectratio]{Figuras/4.AlgebraBooleana_slide51_fig02.png}
+  \end{column}
+\end{columns}
+\vfill
+\end{frame}
+
+\end{document}
