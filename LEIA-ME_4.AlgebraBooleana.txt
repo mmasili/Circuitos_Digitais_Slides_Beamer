@@ -1,0 +1,73 @@
+LEIA-ME — Conversão de PowerPoint para LaTeX Beamer
+=====================================================
+
+Arquivo de origem : 4.Álgebra Booleana.pptx (51 slides, 16:9)
+Arquivo principal : 4.AlgebraBooleana.tex
+Modelo utilizado  : Template.tex — preâmbulo, tema, pacotes, cores, fontes e
+                    configurações preservados; apenas o conteúdo entre
+                    \begin{document} e \end{document} foi substituído.
+Figuras           : pasta Figuras/ — 53 arquivos (21 PNG e 2 JPEG extraídos
+                    diretamente; 30 EMF convertidos para PNG, veja item 1).
+
+RESUMO DA CONVERSÃO
+-------------------
+- 51 slides originais → 51 ambientes frame (50 \begin{frame} + 1
+  \frame{\titlepage}), na mesma sequência.
+- Todos os textos transcritos integralmente, sem resumos ou omissões,
+  incluindo títulos, subtítulos, listas, equações, legendas e rótulos.
+- Equações incorporadas como OMML (Office Math) foram convertidas para
+  notação LaTeX (slides 20, 28, 32, 37, 42, 43, 44 e 50), preservando
+  sobrescritos (2^4, 2^3) e a grafia original (F1, F2, F3 na linha de base).
+- Negrito, itálico e a cor do original (C00000 no slide 3) foram preservados.
+- Composições com objetos sobrepostos foram mantidas como imagem única:
+  slide 46 (mapa de Karnaugh + os 4 rótulos ellipse numerados 2, 3, 5 e 7,
+  recriados com as posições, tamanhos e a cor accent1 do tema 4472C4).
+- A notação de complemento com barra invertida do original ("/A", "/A/B/C/D")
+  foi mantida literalmente, como no PPTX.
+- Codificação: o arquivo .tex contém exclusivamente caracteres ASCII;
+  acentos e caracteres especiais estão representados por comandos LaTeX
+  (–, “”, ”, ’ e ↔ convertidos para --, `` '', ' e $\leftrightarrow$).
+
+VERIFICAÇÃO REALIZADA
+---------------------
+- Comparação automatizada do texto normalizado (palavra a palavra, ignorando
+  formatação) entre o PPTX e o .tex: os 51 slides conferem (o slide 1 difere
+  apenas pelo "Prof. Dr.", mantido do \author do template; os rótulos
+  ellipse do slide 46 são reproduzidos graficamente na imagem composta).
+- Número de frames conferido: 51.
+- Codificação ASCII confirmada: 0 caracteres não-ASCII.
+- Todas as 57 referências de figuras apontam para arquivos existentes na
+  pasta Figuras/, sem arquivos órfãos; ambientes LaTeX balanceados.
+
+LIMITAÇÕES E OBSERVAÇÕES
+------------------------
+1. As 30 figuras no formato EMF foram convertidas para PNG extraindo o
+   bitmap EMBUTIDO em cada arquivo EMF (DIB de 32 bits BI_RGB), sem perda de
+   conteúdo e sem necessidade de conversores externos. Os arquivos EMF
+   originais continuam disponíveis dentro do PPTX.
+2. O preâmbulo do template faz \input{/Users/Masili/UNICEP/Aulas/Preamble_slides.tex},
+   arquivo externo que NÃO foi fornecido. Para compilar, é necessário que
+   esse arquivo esteja disponível no caminho indicado (ou ajustar o \input).
+   O rodapé do tema Beamer (data, autor e numeração do slide) também depende
+   desse preâmbulo/tema.
+3. Não foi possível renderizar o PPTX para PDF nem compilar o .tex neste
+   ambiente (ausência de LibreOffice e de LaTeX). Portanto, a comparação
+   visual lado a lado entre o PDF resultante e a apresentação original NÃO
+   foi realizada. A verificação foi feita por análise estrutural completa
+   do XML do PPTX (textos, equações OMML, cores, posições e imagens) e pela
+   comparação automatizada de texto.
+4. Critério de listas seguido o mesmo da conversão da capítulo 3: textos de
+   conteúdo com múltiplos parágrafos foram convertidos em itemize (com
+   subitens conforme os níveis do original); parágrafos únicos viraram
+   parágrafos simples. Os glifos exatos dos bullets dependem do tema Beamer.
+5. As figuras image31, image32 e image35 aparecem em mais de um slide e são
+   referenciadas nos demais com o mesmo arquivo (slides 29/32/34, 30/36 e
+   33/34/35, respectivamente).
+6. Foram mantidas as grafias originais do PPTX, incluindo possíveis erros de
+   digitação e a notação "/X" para complemento.
+
+COMO COMPILAR
+-------------
+Com o Preamble_slides.tex disponível no caminho do \input e as figuras na
+pasta Figuras/, compile com:
+    pdflatex 4.AlgebraBooleana.tex
